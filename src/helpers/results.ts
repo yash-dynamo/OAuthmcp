@@ -38,11 +38,15 @@ export interface McpToolResult {
    *   return ok({ symbol: "BTC-PERP", price: 65432 });
    */
   export function ok(payload: unknown): McpToolResult {
+    const text =
+      typeof payload === "string"
+        ? payload
+        : JSON.stringify(payload, null, 2);
+
     return {
       content: [{
         type: "text",
-        // JSON.stringify with 2-space indent for human readability in Cursor
-        text: JSON.stringify(payload, null, 2),
+        text,
       }],
     };
   }
@@ -91,7 +95,8 @@ export interface McpToolResult {
    */
   export function buildWidget(
     widgetName: "portfolio" | "trade-signal" | "credentials",
-    data: Record<string, unknown>
+    data: Record<string, unknown>,
+    text = JSON.stringify(data, null, 2)
   ): McpToolResult {
     // The MCP resource URI the ChatGPT Apps host will fetch to get the HTML
     const resourceUri = `ui://widget/${widgetName}.html`;
@@ -100,7 +105,7 @@ export interface McpToolResult {
       // Fallback text for clients that don't render widgets (Cursor, Claude Desktop)
       content: [{
         type: "text",
-        text: JSON.stringify(data, null, 2),
+        text,
       }],
   
       // Typed widget payload — ChatGPT injects this via window.openai.toolOutput()

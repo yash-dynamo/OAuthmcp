@@ -25,6 +25,10 @@ import {
   toolError,
   credentialRequest,
 } from "../helpers/results.ts";
+import {
+  formatAllocation,
+  formatPortfolioSummary,
+} from "../helpers/markdown.ts";
 import { resolveUser }          from "../helpers/resolvers.ts";
 import { WIDGET_ANNOTATION, READ_ANNOTATION, NETWORK } from "../constants.ts";
 
@@ -76,11 +80,17 @@ export function registerAccountTools(server: McpServer, getCtx: () => HotstuffCo
         // Pass the raw SDK response straight through (field names match the SDK).
         // buildWidget returns structuredContent for ChatGPT Apps +
         // JSON text fallback for Cursor/Claude Desktop.
-        return buildWidget("portfolio", {
+        const data = {
           network: NETWORK,
           address: userAddr,
           summary,
-        });
+        };
+
+        return buildWidget("portfolio", data, formatPortfolioSummary({
+          network: NETWORK,
+          address: userAddr,
+          summary,
+        }));
 
       } catch (e) {
         return toolError(`get_portfolio failed: ${String(e)}`);
@@ -182,11 +192,17 @@ export function registerAccountTools(server: McpServer, getCtx: () => HotstuffCo
         // Largest positions first in the chart
         allocations.sort((a, b) => b.notional - a.notional);
 
-        return buildWidget("portfolio", {
+        const data = {
           network: NETWORK,
-          type: "allocation_chart",   // Widget self-identifies as chart vs full portfolio
+          type: "allocation_chart",
           allocations,
-        });
+        };
+
+        return buildWidget("portfolio", data, formatAllocation({
+          network: NETWORK,
+          type: "allocation_chart",
+          allocations,
+        }));
 
       } catch (e) {
         return toolError(`show_portfolio_chart failed: ${String(e)}`);

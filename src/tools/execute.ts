@@ -33,6 +33,10 @@ import {
 } from "../helpers/results.ts";
 import { resolveInstrumentId }  from "../helpers/resolvers.ts";
 import { toAssetSize }          from "../helpers/normalizers.ts";
+import {
+  formatMarketPicks,
+  formatTradeSignal,
+} from "../helpers/markdown.ts";
 import { withCredentialOverrides, requireExchange } from "../context.ts";
 import { WIDGET_ANNOTATION, WRITE_ANNOTATION, NETWORK } from "../constants.ts";
 
@@ -131,49 +135,55 @@ export function registerExecuteTools(server: McpServer, getCtx: () => HotstuffCo
           return toolError(`Cannot resolve mark price for ${symbol}. Pass markPrice explicitly.`);
         }
 
-        // Resolve numeric instrumentId for the confirm payload.
-        // On cache hit: O(1). On miss: fetches SDK live so new listings resolve instantly.
         const instrumentId = await resolveInstrumentId(ctx, symbol);
-
-        // Convert USD notional to asset size
-        // Formula: assetSize = (notionalUsd * leverage) / markPrice
         const assetSize = toAssetSize(size, price, leverage);
 
-        // Build the order object the user will confirm via the widget button.
-        // This is exactly what execute_order.orders[0] expects — copy-paste safe.
-        const confirmPayload = [{
-          instrumentId,
-          side:         side === "long" ? "b" : "s",      // SDK: "b" = buy/long, "s" = sell/short
-          positionSide: side === "long" ? "LONG" : "SHORT",
-          price:        price.toString(),                  // SDK expects string
-          size:         assetSize.toFixed(6),              // 6 decimal places for asset precision
-          tif:          "GTC",                             // Good-Till-Cancelled
-          ro:           false,                             // Not reduce-only (opening a position)
-          po:           false,                             // Not post-only
-          triggerPx:    "",                                // No trigger price (not a stop order)
-          isMarket:     orderType === "market",            // true = market order
-          tpsl:         "" as const,                       // No TP/SL on the order itself
-          grouping:     "position" as const,               // Position grouping
-          ...(takeProfit ? { takeProfit: takeProfit.toString() } : {}),
-          ...(stopLoss   ? { stopLoss:   stopLoss.toString()   } : {}),
-        }];
-
-        return buildWidget("trade-signal", {
+        const data = {
           network: NETWORK,
           accountAddress: userAddr,
           symbol,
           side,
           leverage,
           orderType,
-          sizeUsd:    size,                // Original USD notional
-          sizeAsset:  assetSize,           // Converted asset size
-          markPrice:  price,
+          sizeUsd: size,
+          sizeAsset: assetSize,
+          markPrice: price,
           takeProfit,
           stopLoss,
-          reasoning,                       // LLM rationale — shown prominently in widget
-          confirmPayload,                  // Ready to pass to execute_order.orders
-          aiAttribution: { reasoning },    // Metadata for audit trail
-        });
+          reasoning,
+          confirmPayload: [{
+            instrumentId,
+            side: side === "long" ? "b" : "s",
+            positionSide: side === "long" ? "LONG" : "SHORT",
+            price: price.toString(),
+            size: assetSize.toFixed(6),
+            tif: "GTC",
+            ro: false,
+            po: false,
+            triggerPx: "",
+            isMarket: orderType === "market",
+            tpsl: "" as const,
+            grouping: "position" as const,
+            ...(takeProfit ? { takeProfit: takeProfit.toString() } : {}),
+            ...(stopLoss ? { stopLoss: stopLoss.toString() } : {}),
+          }],
+          aiAttribution: { reasoning },
+        };
+
+        return buildWidget("trade-signal", data, formatTradeSignal({
+          network: NETWORK,
+          accountAddress: userAddr,
+          symbol,
+          side,
+          leverage,
+          orderType,
+          sizeUsd: size,
+          sizeAsset: assetSize,
+          markPrice: price,
+          takeProfit,
+          stopLoss,
+          reasoning,
+        }));
 
       } catch (e) {
         return toolError(`suggest_trade failed: ${String(e)}`);
@@ -214,12 +224,18 @@ export function registerExecuteTools(server: McpServer, getCtx: () => HotstuffCo
         const userAddr = accountAddress ?? ctx.config.accountAddress;
         if (!userAddr) return credentialRequest(["accountAddress"]);
 
-        return buildWidget("trade-signal", {
+        const data = {
           network: NETWORK,
           accountAddress: userAddr,
-          type: "market_picks",      // Widget distinguishes multi-pick from single-signal
-          picks,                     // Array of picks from LLM
-        });
+          type: "market_picks",
+          picks,
+        };
+
+        return buildWidget("trade-signal", data, formatMarketPicks({
+          network: NETWORK,
+          type: "market_picks",
+          picks,
+        }));
 
       } catch (e) {
         return toolError(`market_picks failed: ${String(e)}`);

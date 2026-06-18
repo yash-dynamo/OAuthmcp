@@ -83,7 +83,7 @@ export function registerHelp(server: McpServer) {
         "Read tools (market/account) are free — no signing key needed.",
         "Account tools need accountAddress: add x-hotstuff-account-address to .cursor/mcp.json.",
         "Write tools need agentPrivateKey: add x-hotstuff-agent-private-key to .cursor/mcp.json.",
-        "Widget tools (suggest_trade, market_picks) show interactive cards in ChatGPT Apps only.",
+        "Portfolio and trade tools return markdown tables in Cursor chat.",
         "Use analyze_market before suggest_trade so the LLM has real price data.",
       ],
     })
