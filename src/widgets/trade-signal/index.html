@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trade Signal</title>
+<style>
+/* ─────────────────────────────────────────────────────────
+   Base — matches the dark trading UI in the screenshot.
+   All colors are hardcoded dark because this widget is
+   explicitly a dark-theme trading card (not a system-theme widget).
+   ───────────────────────────────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:#181818;
+  color:#e8e6de;
+  min-height:100vh;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:12px;
+}
+
+/* Card container */
+.card{
+  width:100%;
+  max-width:480px;
+  background:#1f1f1f;
+  border:1px solid #2a2a2a;
+  border-radius:14px;
+  overflow:hidden;
+}
+
+/* Header row: icon + name + badges + share */
+.header{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 16px 10px;
+}
+.icon{
+  width:34px;height:34px;
+  border-radius:50%;
+  background:#2a2a2a;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:700;color:#e8e6de;
+  flex-shrink:0;
+}
+.header-text{flex:1}
+.name{font-size:15px;font-weight:600;color:#fff;line-height:1.2}
+.subtitle{font-size:11px;color:#888;margin-top:2px}
+.badges{display:flex;gap:6px;align-items:center;margin-left:auto}
+.badge{
+  padding:3px 10px;border-radius:20px;
+  font-size:11px;font-weight:600;letter-spacing:.3px;
+}
+.badge-long{background:#00b89422;color:#00d4aa;border:1px solid #00b89455}
+.badge-short{background:#e8593c22;color:#ff7a5a;border:1px solid #e8593c55}
+.badge-lev{background:#2a2a2a;color:#aaa;border:1px solid #333}
+.share-btn{
+  background:transparent;border:1px solid #333;
+  border-radius:8px;padding:5px 10px;
+  color:#aaa;font-size:11px;cursor:pointer;
+  display:flex;align-items:center;gap:5px;
+  transition:border-color .15s,color .15s;
+}
+.share-btn:hover{border-color:#555;color:#ddd}
+
+/* Divider */
+.divider{height:1px;background:#242424;margin:0 16px}
+
+/* Stats grid */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:0;
+  padding:12px 16px;
+}
+.stat-col{display:flex;flex-direction:column;gap:3px}
+.stat-label{font-size:9px;font-weight:600;letter-spacing:.6px;color:#555;text-transform:uppercase}
+.stat-value{font-size:13px;font-weight:600;color:#e8e6de}
+.stat-value.green{color:#00d4aa}
+.stat-value.red{color:#ff6b6b}
+
+/* Reasoning text */
+.reasoning{
+  padding:0 16px 14px;
+  font-size:12px;
+  line-height:1.6;
+  color:#888;
+}
+
+/* Buttons row */
+.buttons{
+  display:flex;gap:8px;
+  padding:0 16px 16px;
+}
+.btn-confirm{
+  flex:1;
+  background:#00d4aa;
+  border:none;border-radius:10px;
+  color:#0a1a15;
+  font-size:13px;font-weight:700;
+  padding:12px;cursor:pointer;
+  transition:background .15s,transform .1s;
+}
+.btn-confirm:hover{background:#00c49c}
+.btn-confirm:active{transform:scale(.98)}
+.btn-confirm:disabled{background:#1a3d35;color:#2d7d68;cursor:not-allowed}
+.btn-dismiss{
+  padding:12px 20px;
+  background:transparent;
+  border:1px solid #333;border-radius:10px;
+  color:#888;font-size:13px;font-weight:500;
+  cursor:pointer;
+  transition:border-color .15s,color .15s;
+}
+.btn-dismiss:hover{border-color:#555;color:#ddd}
+
+/* Loading / error states */
+.state-msg{
+  padding:40px 16px;
+  text-align:center;
+  color:#555;font-size:13px;
+}
+
+/* Spinner */
+.spinner{
+  width:20px;height:20px;
+  border:2px solid #333;
+  border-top-color:#00d4aa;
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+  margin:0 auto 10px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Status feedback after confirm */
+.status-bar{
+  padding:10px 16px;
+  font-size:12px;font-weight:500;
+  border-top:1px solid #242424;
+  display:none;
+}
+.status-bar.sending{color:#aaa;display:block}
+.status-bar.success{color:#00d4aa;display:block}
+.status-bar.error{color:#ff6b6b;display:block}
+</style>
+</head>
+<body>
+
+<!-- Card shell — filled by render() -->
+<div class="card" id="card">
+  <div class="state-msg" id="loading">
+    <div class="spinner"></div>
+    Waiting for trade data…
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+// HOW DATA ARRIVES
+//
+// Two sources — we try both and take whichever has data first:
+//
+// SOURCE 1 — MCP Apps bridge (standard, works in all MCP hosts)
+//   ChatGPT sends a postMessage JSON-RPC notification:
+//   {
+//     jsonrpc: "2.0",
+//     method:  "ui/notifications/tool-result",
+//     params:  { structuredContent: { ... your render tool output ... } }
+//   }
+//   We listen for this on window "message" events.
+//
+// SOURCE 2 — window.openai compat layer (ChatGPT-specific)
+//   window.openai.toolOutput is set synchronously by the host
+//   before the iframe loads. We also listen for "openai:set_globals".
+//
+// CRITICAL: the data is in params.structuredContent (bridge) or
+//   window.openai.toolOutput (compat). It is NEVER in content[].
+//   content[] is the text that Cursor/Claude Desktop sees.
+//
+// NOTE ON SHAPE: buildWidget() on the server wraps the payload as
+//   { widget: "trade-signal", data: { ...actual fields... } }.
+//   We unwrap `.data` if present so render() always sees the fields directly.
+// ═══════════════════════════════════════════════════════════════════
+
+let currentData = null;
+
+// Unwrap the buildWidget envelope ({ widget, data }) → the inner data object.
+function unwrap(payload) {
+  if (payload && payload.data && payload.widget) return payload.data;
+  return payload;
+}
+
+// ── Render function ──────────────────────────────────────────────
+function render(raw) {
+  const data = unwrap(raw);
+  if (!data) return;
+  currentData = data;
+
+  const card = document.getElementById("card");
+
+  // Pick the first non-empty value from multiple possible field names.
+  function pick(obj, ...keys) {
+    for (const k of keys) {
+      const v = obj?.[k];
+      if (v !== undefined && v !== null && v !== 0 && v !== "") return v;
+    }
+    return null;
+  }
+
+  // ── Derive values from structuredContent ──────────────────────────
+  const symbol     = data.symbol     || "UNKNOWN";
+  const side       = data.side       || "long";          // "long" | "short"
+  const leverage   = data.leverage   || 1;
+  const sizeUsd    = data.sizeUsd    || data.size        || 0;
+  const orderType  = data.orderType  || "Market";
+  const collateral = leverage ? sizeUsd / leverage : sizeUsd;  // = margin required
+  // Server uses mark_price (snake_case); keep markPrice as a fallback.
+  const markPrice  = pick(data, "mark_price", "markPrice") || 0;
+  const tp         = pick(data, "takeProfit", "tp")      || 0;
+  const sl         = pick(data, "stopLoss",   "sl")      || 0;
+  const reasoning  = data.reasoning  || data.aiAttribution?.reasoning || "";
+
+  const isLong = side.toLowerCase() === "long";
+  const sideBadge   = isLong
+    ? `<span class="badge badge-long">Long</span>`
+    : `<span class="badge badge-short">Short</span>`;
+  const leverageBadge = leverage > 1
+    ? `<span class="badge badge-lev">${leverage}X</span>`
+    : "";
+
+  // Format numbers
+  const fmt = (n, d=2) => n ? "$" + Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}) : "—";
+  const fmtPrice = (n) => n ? "$" + Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}) : "—";
+
+  // Build the card HTML
+  card.innerHTML = `
+    <div class="header">
+      <div class="icon">${symbol.slice(0,2)}</div>
+      <div class="header-text">
+        <div class="name">${symbol}</div>
+        <div class="subtitle">Trade suggestion</div>
+      </div>
+      <div class="badges">
+        ${sideBadge}
+        ${leverageBadge}
+      </div>
+      <button class="share-btn" onclick="shareSetup()">
+        ↑ Share this setup
+      </button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="stats">
+      <div class="stat-col">
+        <span class="stat-label">Size</span>
+        <span class="stat-value">${fmt(sizeUsd,0)}</span>
+      </div>
+      <div class="stat-col">
+        <span class="stat-label">Type</span>
+        <span class="stat-value">${orderType.charAt(0).toUpperCase()+orderType.slice(1)}</span>
+      </div>
+      <div class="stat-col">
+        <span class="stat-label">Collateral</span>
+        <span class="stat-value">${fmt(collateral,0)}</span>
+      </div>
+      <div class="stat-col">
+        <span class="stat-label">Est. Entry</span>
+        <span class="stat-value">${fmtPrice(markPrice)}</span>
+      </div>
+      <div class="stat-col">
+        <span class="stat-label">TP / SL</span>
+        <span class="stat-value">
+          <span class="green">${fmtPrice(tp)}</span>
+          <span style="color:#444"> / </span>
+          <span class="red">${fmtPrice(sl)}</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    ${reasoning ? `<div class="reasoning">${reasoning}</div>` : ""}
+
+    <div class="buttons">
+      <button class="btn-confirm" id="confirm-btn" onclick="confirmBuy()">
+        Confirm ${isLong ? "buy" : "sell"}
+      </button>
+      <button class="btn-dismiss" onclick="dismiss()">Dismiss</button>
+    </div>
+
+    <div class="status-bar" id="status-bar"></div>
+  `;
+}
+
+// ── Button actions ────────────────────────────────────────────────
+
+async function confirmBuy() {
+  if (!currentData?.confirmPayload?.length) {
+    showStatus("error", "No order payload found. Use suggest_trade first.");
+    return;
+  }
+
+  const btn    = document.getElementById("confirm-btn");
+  btn.disabled = true;
+  btn.textContent = "Sending…";
+  showStatus("sending", "Placing order…");
+
+  try {
+    // Standard MCP Apps way: send a tools/call JSON-RPC request
+    // via postMessage to the parent (ChatGPT host).
+    await mcpCall("execute_order", {
+      orders: currentData.confirmPayload,
+    });
+
+    showStatus("success", "✓ Order placed successfully.");
+    btn.textContent = "Order placed ✓";
+
+  } catch (err) {
+    showStatus("error", "Order failed: " + (err.message || String(err)));
+    btn.disabled = false;
+    btn.textContent = "Retry";
+  }
+}
+
+function dismiss() {
+  // Send ui/message to ask the LLM host to acknowledge the dismiss.
+  // The widget itself can't unmount — only the host can.
+  window.parent.postMessage({
+    jsonrpc: "2.0",
+    method: "ui/message",
+    params: {
+      role: "user",
+      content: [{ type: "text", text: "Dismissed the trade suggestion." }],
+    },
+  }, "*");
+
+  // ChatGPT compat: close via window.openai if available
+  window.openai?.requestClose?.();
+
+  document.getElementById("card").style.opacity = "0.4";
+  document.getElementById("card").style.pointerEvents = "none";
+}
+
+function shareSetup() {
+  // Send a follow-up message via the bridge asking the LLM to format a share
+  window.parent.postMessage({
+    jsonrpc: "2.0",
+    method: "ui/message",
+    params: {
+      role: "user",
+      content: [{ type: "text", text: `Share this trade setup for ${currentData?.symbol}: side=${currentData?.side}, entry=${currentData?.mark_price ?? currentData?.markPrice}, TP=${currentData?.takeProfit}, SL=${currentData?.stopLoss}` }],
+    },
+  }, "*");
+}
+
+function showStatus(type, msg) {
+  const bar = document.getElementById("status-bar");
+  if (!bar) return;
+  bar.className = "status-bar " + type;
+  bar.textContent = msg;
+}
+
+// ── MCP Apps bridge: JSON-RPC over postMessage ────────────────────
+
+let _rpcId = 1;
+const _pending = new Map();
+
+window.addEventListener("message", (event) => {
+  if (event.source !== window.parent) return;
+  const msg = event.data;
+  if (!msg || msg.jsonrpc !== "2.0") return;
+
+  // Incoming tool result (the data we need to render)
+  if (msg.method === "ui/notifications/tool-result") {
+    const data = msg.params?.structuredContent;
+    if (data) render(data);
+    return;
+  }
+
+  // Incoming tool input (before user confirms) — treat same as result
+  if (msg.method === "ui/notifications/tool-input") {
+    const data = msg.params?.structuredContent || msg.params;
+    if (data) render(data);
+    return;
+  }
+
+  // Response to our outgoing tools/call (execute_order completion)
+  if (msg.id && _pending.has(msg.id)) {
+    const { resolve, reject } = _pending.get(msg.id);
+    _pending.delete(msg.id);
+    if (msg.error) reject(new Error(msg.error.message || "Tool call failed"));
+    else resolve(msg.result);
+  }
+}, { passive: true });
+
+// Send a JSON-RPC tools/call to the host and return a promise.
+function mcpCall(toolName, args) {
+  return new Promise((resolve, reject) => {
+    const id = _rpcId++;
+    _pending.set(id, { resolve, reject });
+
+    // Timeout after 30s to prevent hanging
+    setTimeout(() => {
+      if (_pending.has(id)) {
+        _pending.delete(id);
+        reject(new Error("Tool call timed out after 30s"));
+      }
+    }, 30000);
+
+    window.parent.postMessage({
+      jsonrpc: "2.0",
+      id,
+      method: "tools/call",
+      params: { name: toolName, arguments: args },
+    }, "*");
+  });
+}
+
+// ── ChatGPT compat layer: window.openai ──────────────────────────
+if (window.openai?.toolOutput) {
+  render(window.openai.toolOutput);
+}
+
+window.addEventListener("openai:set_globals", (event) => {
+  const data = event.detail?.globals?.toolOutput ?? window.openai?.toolOutput;
+  if (data) render(data);
+}, { passive: true });
+
+// ── Dev mode: show sample data when opened directly in a browser ──
+if (!window.openai && window.self === window.top) {
+  setTimeout(() => {
+    render({
+      symbol:       "BTC-PERP",
+      side:         "long",
+      leverage:     2,
+      sizeUsd:      50,
+      orderType:    "market",
+      mark_price:   65000.00,
+      takeProfit:   68000.00,
+      stopLoss:     63500.00,
+      reasoning:    "Funding is flat, the book is thick on the bid, and price reclaimed the prior range high — a defined-risk 2x long with a tight stop.",
+      confirmPayload: [{ instrumentId: 1, side: "b", price: "65000.00", size: "0.0015", isMarket: true, tpsl: "", grouping: "position", ro: false, po: false, tif: "GTC", triggerPx: "", positionSide: "LONG" }],
+    });
+  }, 300);
+}
+</script>
+</body>
+</html>

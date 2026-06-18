@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio Basket</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:#181818;
+  color:#e8e6de;
+  min-height:100vh;
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:12px;
+}
+.card{
+  width:100%;max-width:480px;
+  background:#1f1f1f;
+  border:1px solid #2a2a2a;
+  border-radius:14px;
+  overflow:hidden;
+}
+
+/* Header */
+.header{
+  display:flex;align-items:flex-start;
+  padding:14px 16px 10px;
+  gap:10px;
+}
+.header-icon{
+  width:36px;height:36px;
+  border-radius:10px;
+  background:#2a3a5a;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;flex-shrink:0;
+}
+.header-body{flex:1}
+.header-title{font-size:15px;font-weight:600;color:#fff}
+.header-status{font-size:11px;color:#888;margin-top:2px}
+.header-right{text-align:right}
+.notional-label{font-size:9px;font-weight:700;letter-spacing:.8px;color:#555;text-transform:uppercase}
+.notional-value{font-size:17px;font-weight:700;color:#fff;margin-top:1px}
+
+/* Thesis */
+.thesis{
+  padding:0 16px 12px;
+  font-size:12px;line-height:1.6;color:#888;
+}
+
+.divider{height:1px;background:#242424;margin:0 16px}
+
+/* Position rows */
+.positions{padding:8px 16px}
+
+.position-row{
+  display:flex;align-items:center;
+  gap:10px;padding:10px 0;
+  border-bottom:1px solid #232323;
+}
+.position-row:last-child{border-bottom:none}
+
+.pos-icon{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:#fff;flex-shrink:0;
+}
+/* Brand-approximate colors for common assets */
+.icon-btc{background:#F7931A22;color:#F7931A;border:1px solid #F7931A44}
+.icon-eth{background:#627EEA22;color:#627EEA;border:1px solid #627EEA44}
+.icon-sol{background:#9945FF22;color:#9945FF;border:1px solid #9945FF44}
+.icon-gold{background:#FFD70022;color:#FFD700;border:1px solid #FFD70044}
+.icon-nvda{background:#76B90022;color:#76B900;border:1px solid #76B90044}
+.icon-default{background:#2a2a2a;color:#888;border:1px solid #333}
+
+.pos-body{flex:1}
+.pos-name{font-size:13px;font-weight:600;color:#e8e6de;display:flex;align-items:center;gap:6px}
+.pos-catalyst{font-size:11px;color:#666;margin-top:2px}
+
+.badge-long{
+  padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;
+  background:#00b89422;color:#00d4aa;border:1px solid #00b89444;
+}
+.badge-short{
+  padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;
+  background:#e8593c22;color:#ff7a5a;border:1px solid #e8593c44;
+}
+
+.pos-right{text-align:right;flex-shrink:0}
+.pos-size{font-size:13px;font-weight:600;color:#e8e6de}
+.pos-fill-status{font-size:11px;color:#555;margin-top:2px}
+.pos-fill-status.filling{color:#00b89488}
+.pos-fill-status.filled{color:#00d4aa}
+
+/* Place button */
+.place-area{padding:14px 16px;border-top:1px solid #242424}
+.btn-place{
+  width:100%;
+  background:#00d4aa;
+  border:none;border-radius:10px;
+  color:#0a1a15;font-size:13px;font-weight:700;
+  padding:13px;cursor:pointer;
+  transition:background .15s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-place:hover:not(:disabled){background:#00c49c}
+.btn-place:disabled{background:#1a3d35;color:#2d7d68;cursor:not-allowed}
+.btn-place .spinner{
+  width:14px;height:14px;
+  border:2px solid #2d7d6888;border-top-color:#00d4aa;
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+  display:none;
+}
+.btn-place.placing .spinner{display:inline-block}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Loading */
+.state-msg{padding:40px 16px;text-align:center;color:#555;font-size:13px}
+.spinner-lg{width:22px;height:22px;border:2px solid #2a2a2a;border-top-color:#00d4aa;border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 10px}
+
+/* Summary footer */
+.summary{
+  display:flex;justify-content:space-between;
+  padding:8px 16px;
+  font-size:11px;color:#555;
+}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="state-msg" id="loading">
+    <div class="spinner-lg"></div>
+    Loading basket…
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+// Data arrives via the MCP Apps bridge (ui/notifications/tool-result)
+// or via window.openai.toolOutput (ChatGPT compat).
+// We never read from content[] — that's text for Cursor / Claude Desktop.
+//
+// buildWidget() wraps the payload as { widget, data }, so unwrap() peels
+// the envelope before render() sees the fields.
+// ═══════════════════════════════════════════════════════════════════
+
+let currentData = null;
+let fillTimers  = [];
+
+function unwrap(payload) {
+  if (payload && payload.data && payload.widget) return payload.data;
+  return payload;
+}
+
+// Icon colour mapping — add more as needed
+const ICON_CLASS = {
+  BTC: "icon-btc", BTCPERP: "icon-btc",
+  ETH: "icon-eth", ETHPERP: "icon-eth",
+  SOL: "icon-sol", SOLPERP: "icon-sol",
+  GOLD: "icon-gold",
+  NVDA: "icon-nvda", NVIDIA: "icon-nvda",
+};
+
+function getIconClass(symbol) {
+  const key = symbol?.replace(/[-\s]/g,"").toUpperCase();
+  return ICON_CLASS[key] || "icon-default";
+}
+
+function iconLabel(symbol) {
+  const s = symbol?.replace(/-PERP$/i,"") || "?";
+  return s.slice(0,2).toUpperCase();
+}
+
+function fmtUsd(n, decimals=0) {
+  if (!n && n !== 0) return "—";
+  return "$" + Number(n).toLocaleString("en-US",{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
+}
+
+function render(raw) {
+  const data = unwrap(raw);
+  if (!data) return;
+  currentData = data;
+  fillTimers.forEach(clearTimeout);
+  fillTimers = [];
+
+  // Support several shapes:
+  //   - market_picks / basket: data.picks
+  //   - allocation_chart (show_portfolio_chart): data.allocations
+  //   - get_portfolio: data.summary (rendered as a basket of open positions)
+  let picks = data.picks || [];
+
+  // allocation_chart → map allocations onto the pick shape
+  if (!picks.length && Array.isArray(data.allocations)) {
+    picks = data.allocations.map((a) => ({
+      symbol: a.symbol, side: a.side, size: a.notional,
+    }));
+  }
+
+  // get_portfolio summary → map open perp positions onto the pick shape
+  if (!picks.length && data.summary && data.summary.perp_positions) {
+    picks = Object.values(data.summary.perp_positions).flatMap((pos) =>
+      (pos.legs || []).map((leg) => ({
+        symbol: leg.instrument_name,
+        side:   String(leg.side || "LONG").toLowerCase() === "short" ? "short" : "long",
+        size:   leg.position_value,
+      }))
+    );
+  }
+
+  const totalNotional = data.totalNotional
+    || picks.reduce((s,p) => s+(p.size||p.notional||0), 0)
+    || data.sizeUsd || 0;
+
+  const title   = data.title   || "Portfolio basket";
+  const status  = data.status  || (picks.length ? "Open positions" : "Ready to place");
+  const thesis  = data.thesis  || data.reasoning || "";
+
+  const posRows = picks.map((pick, idx) => {
+    const side    = (pick.side||"long").toLowerCase();
+    const isLong  = side === "long";
+    const name    = pick.displayName || pick.symbol || "UNKNOWN";
+    const symbol  = pick.symbol || pick.displayName || "??";
+    const catalyst= pick.catalyst || pick.reasoning || "";
+    const size    = fmtUsd(pick.size || pick.notional || pick.entry_price, 0);
+    const ic      = getIconClass(symbol);
+    const il      = iconLabel(symbol);
+    const badgeCls= isLong ? "badge-long" : "badge-short";
+    const badgeTxt= isLong ? "Long" : "Short";
+
+    return `
+      <div class="position-row" id="row-${idx}">
+        <div class="pos-icon ${ic}">${il}</div>
+        <div class="pos-body">
+          <div class="pos-name">
+            ${name}
+            <span class="${badgeCls}">${badgeTxt}</span>
+          </div>
+          <div class="pos-catalyst">${catalyst}</div>
+        </div>
+        <div class="pos-right">
+          <div class="pos-size">${size}</div>
+          ${pick.catalyst || pick.reasoning ? `<div class="pos-fill-status filling" id="fill-${idx}">Filling…</div>` : ""}
+        </div>
+      </div>`;
+  }).join("");
+
+  // Only show the Place button for actionable baskets (picks carrying payloads
+  // or catalysts). A read-only portfolio view doesn't need it.
+  const isActionable = picks.some((p) => p.confirmPayload?.length || p.catalyst || p.reasoning);
+
+  document.getElementById("card").innerHTML = `
+    <div class="header">
+      <div class="header-icon">🧺</div>
+      <div class="header-body">
+        <div class="header-title">${title}</div>
+        <div class="header-status">${status}</div>
+      </div>
+      ${totalNotional ? `
+      <div class="header-right">
+        <div class="notional-label">Notional</div>
+        <div class="notional-value">${fmtUsd(totalNotional)}</div>
+      </div>` : ""}
+    </div>
+
+    ${thesis ? `<div class="thesis">${thesis}</div>` : ""}
+
+    ${picks.length ? `
+    <div class="divider"></div>
+    <div class="positions">${posRows}</div>` : ""}
+
+    ${isActionable ? `
+    <div class="place-area">
+      <button class="btn-place" id="place-btn" onclick="placeBasket()">
+        <span class="spinner"></span>
+        <span id="place-label">Place basket</span>
+      </button>
+    </div>` : ""}
+  `;
+
+  // Cosmetic staggered fill status for actionable baskets only.
+  if (isActionable && picks.length) {
+    picks.forEach((_, idx) => {
+      const t = setTimeout(() => {
+        const el = document.getElementById(`fill-${idx}`);
+        if (el) {
+          el.textContent = "Filled";
+          el.className = "pos-fill-status filled";
+        }
+      }, 1200 + idx * 600);
+      fillTimers.push(t);
+    });
+  }
+}
+
+// ── Place basket ──────────────────────────────────────────────────
+async function placeBasket() {
+  const picks = currentData?.picks || [];
+  if (!picks.length) return;
+
+  const btn   = document.getElementById("place-btn");
+  const label = document.getElementById("place-label");
+  btn.classList.add("placing");
+  btn.disabled = true;
+  label.textContent = "Placing…";
+
+  try {
+    // Build order array from each pick's confirmPayload (if present)
+    // Otherwise delegate back to the LLM to call execute_order
+    const hasPayloads = picks.every(p => p.confirmPayload?.length);
+
+    if (hasPayloads) {
+      const orders = picks.flatMap(p => p.confirmPayload);
+      await mcpCall("execute_order", { orders });
+      label.textContent = "Basket placed ✓";
+    } else {
+      // Ask LLM to place the basket via follow-up message
+      window.parent.postMessage({
+        jsonrpc: "2.0",
+        method: "ui/message",
+        params: {
+          role: "user",
+          content: [{
+            type: "text",
+            text: `Place the basket orders for: ${picks.map(p=>p.symbol).join(", ")}.`,
+          }],
+        },
+      }, "*");
+      label.textContent = "Requested ✓";
+    }
+  } catch (err) {
+    label.textContent = "Failed — retry";
+    btn.classList.remove("placing");
+    btn.disabled = false;
+  }
+}
+
+// ── MCP Apps bridge + ChatGPT compat (same pattern as trade-signal) ──
+
+let _rpcId = 1;
+const _pending = new Map();
+
+window.addEventListener("message", (event) => {
+  if (event.source !== window.parent) return;
+  const msg = event.data;
+  if (!msg || msg.jsonrpc !== "2.0") return;
+
+  if (msg.method === "ui/notifications/tool-result") {
+    const data = msg.params?.structuredContent;
+    if (data) render(data);
+    return;
+  }
+
+  if (msg.method === "ui/notifications/tool-input") {
+    const data = msg.params?.structuredContent || msg.params;
+    if (data) render(data);
+    return;
+  }
+
+  if (msg.id && _pending.has(msg.id)) {
+    const { resolve, reject } = _pending.get(msg.id);
+    _pending.delete(msg.id);
+    if (msg.error) reject(new Error(msg.error.message || "Tool call failed"));
+    else resolve(msg.result);
+  }
+}, { passive: true });
+
+function mcpCall(toolName, args) {
+  return new Promise((resolve, reject) => {
+    const id = _rpcId++;
+    _pending.set(id, { resolve, reject });
+    setTimeout(() => {
+      if (_pending.has(id)) { _pending.delete(id); reject(new Error("Timeout")); }
+    }, 30000);
+    window.parent.postMessage({
+      jsonrpc: "2.0", id,
+      method: "tools/call",
+      params: { name: toolName, arguments: args },
+    }, "*");
+  });
+}
+
+if (window.openai?.toolOutput) render(window.openai.toolOutput);
+
+window.addEventListener("openai:set_globals", (event) => {
+  const data = event.detail?.globals?.toolOutput ?? window.openai?.toolOutput;
+  if (data) render(data);
+}, { passive: true });
+
+// Dev preview (browser direct open only)
+if (!window.openai && window.self === window.top) {
+  setTimeout(() => render({
+    title: "Portfolio basket",
+    status: "Placing basket…",
+    thesis: "Balanced exposure across listed AI, gold, and a pre-IPO AI lab. Sized 50 / 25 / 25 so no single name drives the result.",
+    totalNotional: 2000,
+    picks: [
+      { symbol:"NVDA", displayName:"Nvidia", side:"long", catalyst:"AI infrastructure demand still climbing into Q4", size:1000 },
+      { symbol:"GOLD", displayName:"Gold",   side:"long", catalyst:"Central banks adding reserves, Fed cuts priced in", size:500 },
+      { symbol:"AI",   displayName:"Anthropic", side:"long", catalyst:"Series F at a $300B mark; secondary bids stepping up", size:500 },
+    ],
+  }), 300);
+}
+</script>
+</body>
+</html>

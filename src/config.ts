@@ -1,0 +1,185 @@
+// ═══════════════════════════════════════════════════════════════════════════
+// src/config.ts
+//
+// PURPOSE: Single source of truth for all runtime configuration.
+//          Reads from environment variables at startup.
+//          Per-request credential headers are merged on top in index.ts.
+//          Private keys are validated and redacted before any logging.
+//
+// DATA FLOW: .env → loadBaseConfig() → ServerConfig
+//            request headers → mergeCredentials(base, headers) → ServerConfig
+// ═══════════════════════════════════════════════════════════════════════════
+
+// ── Types ──────────────────────────────────────────────────────────────────
+
+/**
+ * Full server configuration. One instance created at startup from env.
+ * A fresh copy (with overrides) is created per SSE session from headers.
+ */
+export interface ServerConfig {
+    port: number;                              // HTTP listen port (default 3100)
+    authToken: undefined;             
+    accountAddress: string | undefined;        // Default Hotstuff account (0x...)
+    agentPrivateKey: `0x${string}` | undefined;    // Trading signer key (agent)
+    httpTimeoutMs: number;                     // SDK HTTP timeout (default 3000ms)
+    endpoints: EndpointOverrides;              // Optional mainnet URL overrides
+  }
+  
+  /**
+   * Optional Hotstuff API endpoint overrides.
+   * Leave all undefined to use SDK's built-in mainnet defaults.
+   */
+  export interface EndpointOverrides {
+    apiUrl?: string;    // REST API base URL
+    rpcUrl?: string;    // JSON-RPC node URL
+    wsUrl?: string;     // WebSocket URL (future use)
+  }
+  
+  /**
+   * Subset of credentials used for per-call context rebuilding.
+   * Passed to withCredentialOverrides() in context.ts.
+   */
+  export interface CredentialOverrides {
+    accountAddress?: string;
+    agentPrivateKey?: string;
+  }
+  
+  // ── Private helpers ────────────────────────────────────────────────────────
+  
+  /**
+   * Read an env var and trim whitespace.
+   * Returns undefined if the var is missing or blank — never returns "".
+   * This prevents silent failures from empty strings being treated as valid values.
+   */
+  function envStr(key: string): string | undefined {
+    const v = process.env[key];          // Bun exposes process.env identically to Node
+    return v && v.trim() ? v.trim() : undefined;
+  }
+  
+  /**
+   * Read an env var as an integer with a fallback.
+   * parseInt with radix 10 so "3100abc" → 3100 (we rely on it being a pure number).
+   */
+  function envNum(key: string, fallback: number): number {
+    const v = envStr(key);
+    if (!v) return fallback;
+    const n = parseInt(v, 10);
+    return isNaN(n) ? fallback : n;     // If garbled, use fallback rather than crash
+  }
+  
+  // ── Public helpers ─────────────────────────────────────────────────────────
+  
+  /**
+   * Validate and normalise a raw private key string.
+   *
+   * Rules:
+   *   - Must be exactly 64 hex characters
+   *   - May be supplied with or without "0x" prefix
+   *   - Returns undefined and logs a warning if invalid (never throws)
+   *
+   * Returning undefined (instead of throwing) means a bad key in env won't
+   * crash the whole server — read tools still work, write tools will fail
+   * gracefully with a "no exchange client" message.
+   */
+  export function parsePrivateKey(raw: string | undefined): `0x${string}` | undefined {
+    if (!raw) return undefined;
+  
+    // Normalise: ensure 0x prefix
+    const s = raw.trim().startsWith("0x") ? raw.trim() : `0x${raw.trim()}`;
+  
+    // Must be exactly 0x + 64 hex chars = 66 chars total
+    if (!/^0x[0-9a-fA-F]{64}$/.test(s)) {
+      console.warn(
+        `[config] ⚠️  Ignoring malformed private key. ` +
+        `Expected 0x-prefixed 64 hex chars, got length ${s.length - 2}.`
+      );
+      return undefined;
+    }
+  
+    return s as `0x${string}`;
+  }
+  
+  // ── Main exports ───────────────────────────────────────────────────────────
+  
+  /**
+   * Load the base server config from environment variables.
+   * Called once at startup in index.ts.
+   */
+
+  export function loadBaseConfig(): ServerConfig {
+    return {
+      // Port: check PORT first (Heroku/Railway standard), then our specific var, then default
+      port: envNum("PORT", envNum("HOTSTUFF_MCP_PORT", 3100)),
+  
+      // Auth token
+
+  
+      // Account address: 0x-prefixed Ethereum address
+      accountAddress: envStr("HOTSTUFF_ACCOUNT_ADDRESS"),
+  
+      // Agent key: used for signing trade orders.
+      agentPrivateKey: parsePrivateKey(
+        envStr("HOTSTUFF_AGENT_PRIVATE_KEY") 
+      ),
+  
+      // SDK HTTP timeout in milliseconds. 3s is aggressive — bump to 6000 on slow networks.
+      httpTimeoutMs: envNum("HOTSTUFF_HTTP_TIMEOUT_MS", 3000),
+  
+      // All endpoint overrides default to undefined → SDK uses its mainnet defaults
+      endpoints: {
+        apiUrl: envStr("HOTSTUFF_MAINNET_API_URL"),
+        rpcUrl: envStr("HOTSTUFF_MAINNET_RPC_URL"),
+        wsUrl:  envStr("HOTSTUFF_MAINNET_WS_URL"),
+      },
+    };
+  }
+  
+  /**
+   * Merge per-request credential headers on top of the base config.
+   *
+   * Why: Cursor passes credentials as HTTP headers in .cursor/mcp.json.
+   *      This lets each user supply their own account without restarting the server.
+   *
+   * Header names (lowercase as per HTTP spec):
+   *   x-hotstuff-account-address      → accountAddress
+   *   x-hotstuff-agent-private-key    → agentPrivateKey
+   *
+   * Spread order: base config first, then overrides — so env is always the fallback.
+   */
+  export function mergeCredentials(
+    base: ServerConfig,
+    headers: Record<string, string | string[] | undefined>
+  ): ServerConfig {
+    // Helper: extract single string value from header (handles multi-value arrays)
+    function hdr(key: string): string | undefined {
+      const v = headers[key];
+      return Array.isArray(v) ? v[0] : v;  // Take first value if header repeated
+    }
+  
+    return {
+      ...base,   // Start from base config
+  
+      // Override accountAddress if provided in header
+      accountAddress:
+        hdr("x-hotstuff-account-address"),
+  
+      // Parse + validate agent private key from header; fall back to env value
+      agentPrivateKey:
+        parsePrivateKey(hdr("x-hotstuff-agent-private-key")) ,
+        
+    };
+  }
+  
+  /**
+   * Return a safe copy of config for logging.
+   * Replaces private key values with "[REDACTED]" — never log raw keys.
+   */
+  export function redactConfig(cfg: ServerConfig): Record<string, unknown> {
+    return {
+      port:             cfg.port,
+      accountAddress:   cfg.accountAddress,
+      agentPrivateKey:  cfg.agentPrivateKey  ? "0x[REDACTED]" : "(not set)",
+      httpTimeoutMs:    cfg.httpTimeoutMs,
+      endpoints:        cfg.endpoints,
+    };
+  }
