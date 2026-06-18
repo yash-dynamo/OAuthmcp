@@ -37,20 +37,15 @@ import {
   formatMarketPicks,
   formatTradeSignal,
 } from "../helpers/markdown.ts";
-import { withCredentialOverrides, requireExchange } from "../context.ts";
+import { withCredentialOverrides, requireExchange, createTradingExchange } from "../context.ts";
 import { WIDGET_ANNOTATION, WRITE_ANNOTATION, NETWORK } from "../constants.ts";
 
 // ── Shared credential schema ───────────────────────────────────────────────
-// These three fields appear in every write tool.
-// Inline args override session headers, which override env vars.
-// Defined once here to avoid repeating across 6 tools.
+// Account can be overridden per call; signing key must come from session/env config.
 
 const CRED_FIELDS = {
   accountAddress:    z.string().optional().describe(
     "Account address. Falls back to session header → env."
-  ),
-  agentPrivateKey:   z.string().optional().describe(
-    "Agent private key (0x + 64 hex chars). Falls back to session header → env."
   ),
 } as const;
 
@@ -59,11 +54,10 @@ const CRED_FIELDS = {
 // withCredentialOverrides() is a no-op if nothing changed (optimised in context.ts).
 function applyCredOverrides(
   ctx: HotstuffContext,
-  args: { accountAddress?: string; agentPrivateKey?: string }
+  args: { accountAddress?: string }
 ): HotstuffContext {
   return withCredentialOverrides(ctx, {
     accountAddress:    args.accountAddress,
-    agentPrivateKey:   args.agentPrivateKey,
   });
 }
 
@@ -72,12 +66,46 @@ function applyCredOverrides(
 // accept { expiresAfter, nonce? }. The trading account is baked into the signing
 // wallet at ExchangeClient construction — it is NOT a per-call parameter.
 //
-// nonce: defaults to Date.now() (milliseconds since epoch — unique per call)
-// expiresAfter: seconds until the signed payload expires. 3600 = 1 hour.
+// nonce: omitted by default so the SDK NonceManager sets it during signing.
+// expiresAfter: absolute timestamp in ms. SDK examples use Date.now() + delta.
 function buildBase(overrideNonce?: number, overrideExpiry?: number) {
   return {
-    nonce:        overrideNonce ?? Date.now(),    // Unique timestamp nonce
-    expiresAfter: overrideExpiry ?? 3600,         // 1 hour default expiry
+    ...(overrideNonce !== undefined ? { nonce: overrideNonce } : {}),
+    expiresAfter: overrideExpiry ?? Date.now() + 60_000,
+  };
+}
+
+// Build SDK order objects with only the fields the exchange msgpack-encodes.
+// Avoid spreading tool args — extra/undefined keys can change the signed hash.
+function toSdkOrder(o: {
+  instrumentId: number;
+  side: "b" | "s";
+  positionSide?: "LONG" | "SHORT" | "BOTH";
+  price: string;
+  size: string;
+  tif?: "GTC" | "IOC" | "FOK";
+  ro?: boolean;
+  po?: boolean;
+  cloid?: string;
+  triggerPx?: string;
+  isMarket?: boolean;
+  tpsl?: "" | "tp" | "sl";
+  grouping?: "" | "position" | "normal";
+}) {
+  return {
+    instrumentId: o.instrumentId,
+    side: o.side,
+    positionSide: o.positionSide ?? "BOTH",
+    price: o.price,
+    size: o.size,
+    tif: o.tif ?? "GTC",
+    ro: o.ro ?? false,
+    po: o.po ?? false,
+    cloid: o.cloid ?? `mcp${Date.now()}`,
+    triggerPx: o.triggerPx ?? "",
+    isMarket: o.isMarket ?? false,
+    tpsl: o.tpsl ?? "",
+    grouping: o.grouping ?? "position",
   };
 }
 
@@ -154,7 +182,7 @@ export function registerExecuteTools(server: McpServer, getCtx: () => HotstuffCo
           confirmPayload: [{
             instrumentId,
             side: side === "long" ? "b" : "s",
-            positionSide: side === "long" ? "LONG" : "SHORT",
+            positionSide: "BOTH",
             price: price.toString(),
             size: assetSize.toFixed(6),
             tif: "GTC",
@@ -250,13 +278,13 @@ export function registerExecuteTools(server: McpServer, getCtx: () => HotstuffCo
 
     "Place one or more signed orders on the Hotstuff exchange. " +
     "Use the confirmPayload from suggest_trade as the orders array. " +
-    "Requires agentPrivateKey + accountAddress.",
+    "Requires an agentPrivateKey registered for accountAddress.",
 
     {
       orders: z.array(z.object({
         instrumentId: z.number().int().positive().describe("Numeric instrument ID"),
         side:         z.enum(["b", "s"]).describe("'b' = buy/long, 's' = sell/short"),
-        positionSide: z.enum(["LONG", "SHORT", "BOTH"]).default("LONG"),
+        positionSide: z.enum(["LONG", "SHORT", "BOTH"]).default("BOTH"),
         price:        z.string().describe("Limit price as string. Required even for market orders."),
         size:         z.string().describe("Asset size as string (not USD notional)."),
         tif:          z.enum(["GTC", "IOC", "FOK"]).default("GTC"),
@@ -269,11 +297,11 @@ export function registerExecuteTools(server: McpServer, getCtx: () => HotstuffCo
         grouping:     z.enum(["", "position", "normal"]).default("position"),
       })).describe("Array of order objects. Use confirmPayload from suggest_trade."),
 
-      expiresAfter:  z.number().optional().describe("Seconds until signature expires. Default: 3600."),
-      nonce:         z.number().optional().describe("Override nonce. Default: Date.now()."),
+      expiresAfter:  z.number().optional().describe("Absolute expiry timestamp in ms. Default: Date.now() + 60000."),
+      nonce:         z.number().optional().describe("Override nonce. Default: SDK NonceManager."),
       aiAttribution: z.record(z.unknown()).optional().describe("Audit metadata (model, reasoning, etc.)"),
 
-      // Credential overrides — inline args beat session headers beat env vars
+      // Account override only. Signing key stays in session/env config.
       ...CRED_FIELDS,
       user_intent: z.string().optional(),
     },
@@ -281,41 +309,51 @@ export function registerExecuteTools(server: McpServer, getCtx: () => HotstuffCo
     WRITE_ANNOTATION,   // DESTRUCTIVE — tells host this modifies state
 
     async ({ orders, expiresAfter, nonce, aiAttribution, ...creds }) => {
+      let debugAccount: string | undefined;
+      let debugSigner: string | undefined;
+
       try {
-        // Step 1: apply any inline credential overrides
         const ctx = applyCredOverrides(getCtx(), creds);
+        debugAccount = ctx.config.accountAddress;
+        debugSigner = ctx.signerAddress;
 
-        // Step 2: requireExchange throws a clear error if no signing key
-        const exchange = requireExchange(ctx);
+        // Signing key must exist (session/env/header). Fresh client per call like SDK examples.
+        if (!ctx.config.agentPrivateKey) {
+          return credentialRequest(["agentPrivateKey"]);
+        }
+        if (!ctx.config.accountAddress) {
+          return credentialRequest(["accountAddress"]);
+        }
 
-        // Step 3: build the base payload all exchange methods need
+        const sdkOrders = orders.map(toSdkOrder);
         const base = buildBase(nonce, expiresAfter);
 
-        // Step 4: canonicalise orders — fill missing fields with defaults
-        const canonicalOrders = orders.map((o) => ({
-          ...o,
-          cloid:    o.cloid    ?? crypto.randomUUID().replace(/-/g, ""),  // Auto-generate cloid
-          tpsl:     o.tpsl     ?? "",
-          grouping: o.grouping ?? "position",
-          triggerPx: o.triggerPx ?? "",
-        }));
+        console.log(
+          `[execute_order] placing ${sdkOrders.length} order(s)` +
+          ` | account: ${ctx.config.accountAddress}` +
+          ` | signer: ${ctx.signerAddress ?? "none"}`
+        );
 
-        // Step 5: place the order(s) via SDK ExchangeClient
+        const exchange = createTradingExchange(ctx.config);
         const result = await exchange.placeOrder({
-          orders: canonicalOrders,
+          orders: sdkOrders,
           ...base,
         });
 
         return ok({
           success: true,
           network: NETWORK,
-          ordersPlaced: canonicalOrders.length,
-          result,           // Raw SDK response — contains fill info, order IDs
-          aiAttribution,    // Pass through for audit
+          ordersPlaced: sdkOrders.length,
+          result,
+          aiAttribution,
         });
 
       } catch (e) {
-        return toolError(`execute_order failed: ${String(e)}`);
+        return toolError(
+          `execute_order failed ` +
+          `(local account: ${debugAccount ?? "unknown"}, local signer: ${debugSigner ?? "unknown"}): ` +
+          String(e)
+        );
       }
     }
   );

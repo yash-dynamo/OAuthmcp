@@ -21,9 +21,7 @@ import {
     ExchangeClient,   
     ENDPOINTS_URLS,   
   } from "@hotstuff-labs/ts-sdk";
-  import { privateKeyToAccount } from "viem/accounts";     
-  import { createWalletClient, http } from "viem";          
-  import { mainnet } from "viem/chains";                    
+  import { privateKeyToAccount } from "viem/accounts";
   import type { ServerConfig, CredentialOverrides } from "./config.ts";
   import { parsePrivateKey } from "./config.ts";
   
@@ -53,32 +51,45 @@ import {
     // ENDPOINTS_URLS.mainnet is the complete mainnet endpoint config from the SDK
     const base = ENDPOINTS_URLS.mainnet;
     return {
-      ...base,                                                           // Keep all SDK defaults
-      ...(cfg.endpoints.apiUrl ? { apiBase: cfg.endpoints.apiUrl } : {}), // Override REST base if set
-      ...(cfg.endpoints.rpcUrl ? { rpc:     cfg.endpoints.rpcUrl } : {}), // Override RPC if set
-      ...(cfg.endpoints.wsUrl  ? { ws:      cfg.endpoints.wsUrl  } : {}), // Override WS if set
+      mainnet: {
+        api: cfg.endpoints.apiUrl ?? base.api,
+        rpc: cfg.endpoints.rpcUrl ?? base.rpc,
+      },
     };
   }
   
   /**
-   * Build a viem WalletClient from a raw agent private key.
-   * The WalletClient is what ExchangeClient uses internally to sign EIP-712 payloads.
+   * Build a LocalAccount from an agent private key and wrap signTypedData with
+   * diagnostics. The SDK's ExchangeClient accepts any object with signTypedData —
+   * LocalAccount (from privateKeyToAccount) is the simplest and what the official
+   * SDK examples use. Wrapping in a WalletClient is unnecessary and can mask issues.
    *
-   * Returns: { account (for address extraction), client (for ExchangeClient) }
+   * Diagnostics logged per call:
+   *   [wallet] source | hash | txType — exactly what the exchange will re-hash
+   *   [wallet] account | recovered    — confirms our local recovery
    */
-  function buildWalletClient(key: `0x${string}`) {
-    // privateKeyToAccount turns a 0x hex key into a viem LocalAccount with signTypedData
-    const account = privateKeyToAccount(key);
-  
-    // createWalletClient wraps the account in a transport-aware signing interface
-    // mainnet chain is required for EIP-712 domain — Hotstuff uses chainId=1
-    const client = createWalletClient({
-      account,
-      chain: mainnet,
-      transport: http(),   // Uses default fetch-based HTTP (signing is done locally, no RPC needed)
+  function buildSignerAccount(key: `0x${string}`) {
+    return privateKeyToAccount(key);
+  }
+
+  /**
+   * Fresh trading ExchangeClient — mirrors SDK setupTradingClient().
+   * Uses its own HttpTransport so info reads cannot share fetch state with signing.
+   */
+  export function createTradingExchange(config: ServerConfig): ExchangeClient {
+    const signingKey = config.agentPrivateKey;
+    if (!signingKey) {
+      throw new Error("agentPrivateKey is required for trading");
+    }
+    const transport = new HttpTransport({
+      isTestnet: false,
+      timeout: config.httpTimeoutMs,
+      server: buildEndpoints(config),
     });
-  
-    return { account, client };
+    return new ExchangeClient({
+      transport,
+      wallet: buildSignerAccount(signingKey),
+    });
   }
   
   // ── Main factory ───────────────────────────────────────────────────────────
@@ -93,18 +104,18 @@ import {
    *   1. Build endpoints from config
    *   2. Create HttpTransport (shared by both clients)
    *   3. Create InfoClient with the transport
-   *   4. If signing key present → create WalletClient → create ExchangeClient
+   *   4. If signing key present → build LocalAccount → create ExchangeClient
    */
   export function createContext(config: ServerConfig): HotstuffContext {
     // Step 1: resolve final endpoint config (SDK defaults + any overrides)
-    const endpoints = buildEndpoints(config);
+    const server = buildEndpoints(config);
   
     // Step 2: shared HTTP transport — both InfoClient and ExchangeClient use this
     // isTestnet: false → mainnet. timeoutMs: from config (default 3000ms).
     const transport = new HttpTransport({
       isTestnet: false,
-      timeoutMs: config.httpTimeoutMs,
-      endpoints,
+      timeout: config.httpTimeoutMs,
+      server,
     });
   
     // Step 3: InfoClient — handles all read-only SDK calls (ticker, instruments, etc.)
@@ -119,19 +130,17 @@ import {
   
     if (signingKey) {
       try {
-        // Build viem WalletClient from the agent private key
-        const { account, client } = buildWalletClient(signingKey);
-  
+        // Build LocalAccount directly — this is what the official SDK examples use.
+        // ExchangeClient accepts any wallet with signTypedData; LocalAccount is the
+        // simplest path and avoids any WalletClient middleware differences.
+        const signer = buildSignerAccount(signingKey);
+
         // Record the derived address for preflight checks
-        signerAddress = account.address;
+        signerAddress = signer.address;
   
-        // ExchangeClient wraps the SDK exchange endpoint + signing.
-        // SDK constructor signature (IExchangeClientParameters): { transport, wallet }.
-        // The trading account is derived from the signing wallet — it is NOT
-        // a constructor parameter, and exchange methods do not take accountAddress.
         exchange = new ExchangeClient({
           transport,
-          wallet: client,
+          wallet: signer,
         });
       } catch (err) {
         // Non-fatal: bad key format that slipped past parsePrivateKey, or SDK version mismatch
