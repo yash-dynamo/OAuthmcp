@@ -25,7 +25,7 @@ then,
    services: tools->services->sdk calls
    cache: src/cache
    in cache, only global instruments and about instruments 
-    rn in stdio setup, there is a instrument.json bcz i wanted O(1) ig we can cache it simply in memeory map()
+    rn in stdio setup, there is a instrument.json bcz i wanted O(1) ig we can cache it simply in memeory map(), but there are few websockets where we can use TTL so here is a scope of optimisation.
    transport: src/transport/ stdio.ts , http.ts (tool should never know which transport are they using, like abstract)
    auth: src/auth/ jwt.ts, middleware.ts, session.ts
    prompts: will be better to write at tools level
