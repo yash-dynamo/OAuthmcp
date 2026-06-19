@@ -161,11 +161,12 @@ export interface ServerConfig {
   
       // Override accountAddress if provided in header
       accountAddress:
-        hdr("x-hotstuff-account-address"),
-  
-      // Parse + validate agent private key from header; fall back to env value
+        hdr("x-hotstuff-account-address") ?? base.accountAddress,
+
+      // Prefer server-side env when set; stale MCP clients can keep old headers
+      // alive across reconnects, but the local server key should be authoritative.
       agentPrivateKey:
-        parsePrivateKey(hdr("x-hotstuff-agent-private-key")) ,
+        base.agentPrivateKey ?? parsePrivateKey(hdr("x-hotstuff-agent-private-key")),
         
     };
   }

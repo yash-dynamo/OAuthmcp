@@ -153,6 +153,7 @@ async function handleSse(
   console.log(
     `[sse]  session opened: ${sessionId}` +
     ` | account: ${sessionConfig.accountAddress ?? "anon"}` +
+    ` | signer: ${ctx.signerAddress ?? "none"}` +
     ` | exchange: ${ctx.exchange ? "ready" : "read-only"}`
   );
 
