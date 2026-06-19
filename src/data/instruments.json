@@ -1,232 +1,158 @@
 {
-  "updatedAt": "2026-06-18T15:52:07.923Z",
+  "updatedAt": "2026-06-19T10:50:00.841Z",
   "byName": {
-    "EWY-PERP": 27,
-    "EWY": 27,
-    "SOL-PERP": 3,
-    "SOL": 3,
     "MSFT-PERP": 21,
     "MSFT": 21,
-    "XRP-PERP": 8,
-    "XRP": 8,
     "GOLD-PERP": 4,
     "GOLD": 4,
-    "HYPE-PERP": 7,
-    "HYPE": 7,
-    "META-PERP": 22,
-    "META": 22,
-    "WTIOIL-PERP": 11,
-    "WTIOIL": 11,
-    "SILVER-PERP": 5,
-    "SILVER": 5,
     "ZEC-PERP": 9,
     "ZEC": 9,
-    "NVDA-PERP": 19,
-    "NVDA": 19,
-    "AAPL-PERP": 18,
-    "AAPL": 18,
-    "EURUSD-PERP": 14,
-    "EURUSD": 14,
-    "USDJPY-PERP": 15,
-    "USDJPY": 15,
-    "USA500-PERP": 16,
-    "USA500": 16,
-    "PLTR-PERP": 39,
-    "PLTR": 39,
-    "BRENTOIL-PERP": 12,
-    "BRENTOIL": 12,
-    "USA100-PERP": 17,
-    "USA100": 17,
-    "NATGAS-PERP": 13,
-    "NATGAS": 13,
-    "AMZN-PERP": 23,
-    "AMZN": 23,
-    "GOOGL-PERP": 24,
-    "GOOGL": 24,
-    "TSLA-PERP": 20,
-    "TSLA": 20,
-    "EWJ-PERP": 28,
-    "EWJ": 28,
     "BNB-PERP": 10,
     "BNB": 10,
+    "EURUSD-PERP": 14,
+    "EURUSD": 14,
+    "EWY-PERP": 27,
+    "EWY": 27,
+    "NVDA-PERP": 19,
+    "NVDA": 19,
+    "GOOGL-PERP": 24,
+    "GOOGL": 24,
+    "EWJ-PERP": 28,
+    "EWJ": 28,
+    "TSLA-PERP": 20,
+    "TSLA": 20,
+    "META-PERP": 22,
+    "META": 22,
+    "SILVER-PERP": 5,
+    "SILVER": 5,
+    "X-PERP": 6,
+    "X": 6,
+    "WTIOIL-PERP": 11,
+    "WTIOIL": 11,
+    "NATGAS-PERP": 13,
+    "NATGAS": 13,
+    "AAPL-PERP": 18,
+    "AAPL": 18,
+    "AMZN-PERP": 23,
+    "AMZN": 23,
+    "PLTR-PERP": 39,
+    "PLTR": 39,
     "BTC-PERP": 1,
     "BTC": 1,
     "ETH-PERP": 2,
     "ETH": 2,
-    "X-PERP": 6,
-    "X": 6,
-    "COINX/USDC": 62,
-    "AXS/USDC": 80,
-    "PROVE/USDC": 89,
-    "UMA/USDC": 90,
-    "SPYX/USDC": 25,
-    "TSLAX/USDC": 26,
+    "BRENTOIL-PERP": 12,
+    "BRENTOIL": 12,
+    "USDJPY-PERP": 15,
+    "USDJPY": 15,
+    "USA100-PERP": 17,
+    "USA100": 17,
+    "SOL-PERP": 3,
+    "SOL": 3,
+    "USA500-PERP": 16,
+    "USA500": 16,
+    "HYPE-PERP": 7,
+    "HYPE": 7,
+    "XRP-PERP": 8,
+    "XRP": 8,
+    "JNJX/USDC": 41,
+    "INTCX/USDC": 42,
+    "AVGOX/USDC": 55,
     "USDT/USDC": 29,
     "WETH/USDC": 30,
     "WBTC/USDC": 31,
     "CRCLX/USDC": 32,
-    "AAPLX/USDC": 38,
-    "UNHX/USDC": 48,
-    "LINX/USDC": 49,
+    "MSTRX/USDC": 33,
     "NVDAX/USDC": 34,
-    "QQQX/USDC": 35,
-    "GOOGLX/USDC": 36,
-    "GLDX/USDC": 37,
-    "BACX/USDC": 54,
-    "AVGOX/USDC": 55,
-    "GMEX/USDC": 56,
-    "DHRX/USDC": 57,
-    "METAX/USDC": 58,
     "PLTRX/USDC": 59,
-    "MAX/USDC": 52,
-    "MRVLX/USDC": 53,
-    "CRWDX/USDC": 44,
-    "HDX/USDC": 45,
-    "MRKX/USDC": 46,
-    "HONX/USDC": 47,
-    "PYUSD/USDC": 40,
-    "JNJX/USDC": 41,
-    "INTCX/USDC": 42,
-    "ABTX/USDC": 43,
-    "PAXG/USDC": 78,
-    "AMZNX/USDC": 50,
-    "LLYX/USDC": 51,
-    "GSX/USDC": 66,
-    "NFLXX/USDC": 70,
-    "MCDX/USDC": 65,
-    "JPMX/USDC": 67,
-    "IBMX/USDC": 68,
-    "CMCSAX/USDC": 69,
-    "KOX/USDC": 71,
-    "CRMX/USDC": 72,
-    "ACNX/USDC": 74,
-    "ABBVX/USDC": 75,
     "EIGEN/USDC": 79,
-    "CVXX/USDC": 73,
-    "SYRUP/USDC": 82,
-    "MSFTX/USDC": 64,
+    "AXS/USDC": 80,
     "LIT/USDC": 81,
-    "USDE/USDC": 83,
-    "PENDLE/USDC": 84,
-    "CBBTC/USDC": 85,
-    "WLFI/USDC": 86,
-    "CSCOX/USDC": 61,
-    "ORCLX/USDC": 63,
-    "WCT/USDC": 88,
-    "ARKM/USDC": 91,
+    "SYRUP/USDC": 82,
+    "PROVE/USDC": 89,
     "RLUSD/USDC": 93,
-    "ENS/USDC": 94,
-    "USDP/USDC": 95,
-    "ONDO/USDC": 96,
-    "ENJ/USDC": 97,
-    "STRK/USDC": 98,
-    "USDS/USDC": 87,
-    "COMP/USDC": 100,
-    "STG/USDC": 101,
-    "APE/USDC": 102,
-    "SAND/USDC": 103,
-    "ETHFI/USDC": 105,
-    "UNI/USDC": 106,
-    "LINK/USDC": 109,
     "1INCH/USDC": 110,
-    "POL/USDC": 111,
-    "FET/USDC": 112,
-    "ZRO/USDC": 113,
+    "GRT/USDC": 114,
     "WLD/USDC": 115,
-    "AAVE/USDC": 99,
-    "LDO/USDC": 108,
-    "NEXO/USDC": 120,
-    "MORPHO/USDC": 122,
-    "SPCXX/USDC": 123,
     "GALA/USDC": 116,
     "ENA/USDC": 117,
     "VIRTUAL/USDC": 118,
     "CAKE/USDC": 119,
+    "NEXO/USDC": 120,
+    "SKY/USDC": 121,
+    "QQQX/USDC": 35,
+    "GOOGLX/USDC": 36,
+    "GLDX/USDC": 37,
+    "AAPLX/USDC": 38,
+    "PYUSD/USDC": 40,
+    "COINX/USDC": 62,
+    "ORCLX/USDC": 63,
     "HOODX/USDC": 76,
     "XAUT/USDC": 77,
-    "MSTRX/USDC": 33,
-    "APPX/USDC": 60,
+    "PAXG/USDC": 78,
+    "ENS/USDC": 94,
+    "STG/USDC": 101,
+    "APE/USDC": 102,
+    "SAND/USDC": 103,
+    "ETHFI/USDC": 105,
+    "LDO/USDC": 108,
+    "LINK/USDC": 109,
+    "MORPHO/USDC": 122,
+    "KOX/USDC": 71,
+    "CRMX/USDC": 72,
+    "CVXX/USDC": 73,
+    "ACNX/USDC": 74,
+    "ABTX/USDC": 43,
+    "CRWDX/USDC": 44,
+    "HDX/USDC": 45,
+    "MRKX/USDC": 46,
+    "GSX/USDC": 66,
+    "JPMX/USDC": 67,
+    "CMCSAX/USDC": 69,
+    "NFLXX/USDC": 70,
+    "ABBVX/USDC": 75,
     "CHZ/USDC": 104,
-    "IMX/USDC": 107,
-    "SKY/USDC": 121,
+    "SPYX/USDC": 25,
+    "TSLAX/USDC": 26,
+    "ENJ/USDC": 97,
+    "CSCOX/USDC": 61,
+    "HONX/USDC": 47,
+    "UNHX/USDC": 48,
+    "LINX/USDC": 49,
+    "LLYX/USDC": 51,
+    "BACX/USDC": 54,
+    "MSFTX/USDC": 64,
+    "MCDX/USDC": 65,
+    "IBMX/USDC": 68,
+    "APPX/USDC": 60,
+    "UMA/USDC": 90,
+    "ARKM/USDC": 91,
+    "AMZNX/USDC": 50,
+    "MAX/USDC": 52,
+    "MRVLX/USDC": 53,
+    "FET/USDC": 112,
+    "ZRO/USDC": 113,
+    "SPCXX/USDC": 123,
+    "USDP/USDC": 95,
+    "ONDO/USDC": 96,
+    "STRK/USDC": 98,
+    "AAVE/USDC": 99,
+    "COMP/USDC": 100,
+    "GMEX/USDC": 56,
+    "DHRX/USDC": 57,
+    "METAX/USDC": 58,
+    "USDE/USDC": 83,
+    "PENDLE/USDC": 84,
+    "CBBTC/USDC": 85,
+    "WLFI/USDC": 86,
+    "USDS/USDC": 87,
+    "WCT/USDC": 88,
     "W/USDC": 92,
-    "GRT/USDC": 114
+    "POL/USDC": 111,
+    "UNI/USDC": 106,
+    "IMX/USDC": 107
   },
   "perps": [
-    {
-      "id": 27,
-      "name": "EWY-PERP",
-      "price_index": "EWY/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "settlement_currency": 1,
-      "only_isolated": false,
-      "max_leverage": 20,
-      "delisted": false,
-      "min_notional_usd": 10,
-      "margin_tiers": [
-        {
-          "notional_usd_threshold": "100000",
-          "max_leverage": 20,
-          "mmr": 0.025,
-          "mmd": 0
-        },
-        {
-          "notional_usd_threshold": "200000",
-          "max_leverage": 15,
-          "mmr": 0.033333,
-          "mmd": 833.3
-        },
-        {
-          "notional_usd_threshold": "1000000",
-          "max_leverage": 10,
-          "mmr": 0.05,
-          "mmd": 4166.7
-        },
-        {
-          "notional_usd_threshold": "9223372036854.775",
-          "max_leverage": 2,
-          "mmr": 0.25,
-          "mmd": 204166.7
-        }
-      ],
-      "growth_mode": true,
-      "listed_at_block_timestamp": 1777649603086
-    },
-    {
-      "id": 3,
-      "name": "SOL-PERP",
-      "price_index": "SOL/USDC",
-      "lot_size": 0.01,
-      "tick_size": 0.001,
-      "settlement_currency": 1,
-      "only_isolated": false,
-      "max_leverage": 25,
-      "delisted": false,
-      "min_notional_usd": 10,
-      "margin_tiers": [
-        {
-          "notional_usd_threshold": "100000",
-          "max_leverage": 25,
-          "mmr": 0.02,
-          "mmd": 0
-        },
-        {
-          "notional_usd_threshold": "1000000",
-          "max_leverage": 10,
-          "mmr": 0.05,
-          "mmd": 3000
-        },
-        {
-          "notional_usd_threshold": "9223372036854.775",
-          "max_leverage": 5,
-          "mmr": 0.1,
-          "mmd": 53000
-        }
-      ],
-      "growth_mode": false,
-      "listed_at_block_timestamp": 1770399598053
-    },
     {
       "id": 21,
       "name": "MSFT-PERP",
@@ -266,40 +192,6 @@
       ],
       "growth_mode": true,
       "listed_at_block_timestamp": 1777295521878
-    },
-    {
-      "id": 8,
-      "name": "XRP-PERP",
-      "price_index": "XRP/USDC",
-      "lot_size": 1,
-      "tick_size": 0.0001,
-      "settlement_currency": 1,
-      "only_isolated": false,
-      "max_leverage": 20,
-      "delisted": false,
-      "min_notional_usd": 10,
-      "margin_tiers": [
-        {
-          "notional_usd_threshold": "100000",
-          "max_leverage": 20,
-          "mmr": 0.025,
-          "mmd": 0
-        },
-        {
-          "notional_usd_threshold": "1000000",
-          "max_leverage": 10,
-          "mmr": 0.05,
-          "mmd": 2500
-        },
-        {
-          "notional_usd_threshold": "9223372036854.775",
-          "max_leverage": 5,
-          "mmr": 0.1,
-          "mmd": 52500
-        }
-      ],
-      "growth_mode": false,
-      "listed_at_block_timestamp": 1771429305465
     },
     {
       "id": 4,
@@ -342,160 +234,6 @@
       "listed_at_block_timestamp": 1770505034300
     },
     {
-      "id": 7,
-      "name": "HYPE-PERP",
-      "price_index": "HYPE/USDC",
-      "lot_size": 0.01,
-      "tick_size": 0.001,
-      "settlement_currency": 1,
-      "only_isolated": false,
-      "max_leverage": 25,
-      "delisted": false,
-      "min_notional_usd": 10,
-      "margin_tiers": [
-        {
-          "notional_usd_threshold": "100000",
-          "max_leverage": 25,
-          "mmr": 0.02,
-          "mmd": 0
-        },
-        {
-          "notional_usd_threshold": "1000000",
-          "max_leverage": 10,
-          "mmr": 0.05,
-          "mmd": 3000
-        },
-        {
-          "notional_usd_threshold": "9223372036854.775",
-          "max_leverage": 3,
-          "mmr": 0.166666,
-          "mmd": 119666
-        }
-      ],
-      "growth_mode": false,
-      "listed_at_block_timestamp": 1771244905799
-    },
-    {
-      "id": 22,
-      "name": "META-PERP",
-      "price_index": "META/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "settlement_currency": 1,
-      "only_isolated": false,
-      "max_leverage": 20,
-      "delisted": false,
-      "min_notional_usd": 10,
-      "margin_tiers": [
-        {
-          "notional_usd_threshold": "100000",
-          "max_leverage": 20,
-          "mmr": 0.025,
-          "mmd": 0
-        },
-        {
-          "notional_usd_threshold": "200000",
-          "max_leverage": 15,
-          "mmr": 0.033333,
-          "mmd": 833.3
-        },
-        {
-          "notional_usd_threshold": "1000000",
-          "max_leverage": 10,
-          "mmr": 0.05,
-          "mmd": 4166.7
-        },
-        {
-          "notional_usd_threshold": "9223372036854.775",
-          "max_leverage": 2,
-          "mmr": 0.25,
-          "mmd": 204166.7
-        }
-      ],
-      "growth_mode": true,
-      "listed_at_block_timestamp": 1777295545763
-    },
-    {
-      "id": 11,
-      "name": "WTIOIL-PERP",
-      "price_index": "WTIOIL/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "settlement_currency": 1,
-      "only_isolated": false,
-      "max_leverage": 20,
-      "delisted": false,
-      "min_notional_usd": 10,
-      "margin_tiers": [
-        {
-          "notional_usd_threshold": "100000",
-          "max_leverage": 20,
-          "mmr": 0.025,
-          "mmd": 0
-        },
-        {
-          "notional_usd_threshold": "200000",
-          "max_leverage": 15,
-          "mmr": 0.033333,
-          "mmd": 833.3
-        },
-        {
-          "notional_usd_threshold": "1000000",
-          "max_leverage": 10,
-          "mmr": 0.05,
-          "mmd": 4166.7
-        },
-        {
-          "notional_usd_threshold": "9223372036854.775",
-          "max_leverage": 2,
-          "mmr": 0.25,
-          "mmd": 204166.7
-        }
-      ],
-      "growth_mode": true,
-      "listed_at_block_timestamp": 1775049705807
-    },
-    {
-      "id": 5,
-      "name": "SILVER-PERP",
-      "price_index": "SILVER/USDC",
-      "lot_size": 0.01,
-      "tick_size": 0.001,
-      "settlement_currency": 1,
-      "only_isolated": false,
-      "max_leverage": 20,
-      "delisted": false,
-      "min_notional_usd": 10,
-      "margin_tiers": [
-        {
-          "notional_usd_threshold": "100000",
-          "max_leverage": 20,
-          "mmr": 0.025,
-          "mmd": 0
-        },
-        {
-          "notional_usd_threshold": "200000",
-          "max_leverage": 15,
-          "mmr": 0.033333,
-          "mmd": 833.3
-        },
-        {
-          "notional_usd_threshold": "1000000",
-          "max_leverage": 10,
-          "mmr": 0.05,
-          "mmd": 4166.7
-        },
-        {
-          "notional_usd_threshold": "9223372036854.775",
-          "max_leverage": 2,
-          "mmr": 0.25,
-          "mmd": 204166.7
-        }
-      ],
-      "growth_mode": true,
-      "listed_at_block_timestamp": 1770505056092
-    },
-    {
       "id": 9,
       "name": "ZEC-PERP",
       "price_index": "ZEC/USDC",
@@ -530,84 +268,38 @@
       "listed_at_block_timestamp": 1771429346147
     },
     {
-      "id": 19,
-      "name": "NVDA-PERP",
-      "price_index": "NVDA/USDC",
+      "id": 10,
+      "name": "BNB-PERP",
+      "price_index": "BNB/USDC",
       "lot_size": 0.001,
       "tick_size": 0.01,
       "settlement_currency": 1,
       "only_isolated": false,
-      "max_leverage": 20,
+      "max_leverage": 25,
       "delisted": false,
       "min_notional_usd": 10,
       "margin_tiers": [
         {
           "notional_usd_threshold": "100000",
-          "max_leverage": 20,
-          "mmr": 0.025,
+          "max_leverage": 25,
+          "mmr": 0.02,
           "mmd": 0
-        },
-        {
-          "notional_usd_threshold": "200000",
-          "max_leverage": 15,
-          "mmr": 0.033333,
-          "mmd": 833.3
         },
         {
           "notional_usd_threshold": "1000000",
           "max_leverage": 10,
           "mmr": 0.05,
-          "mmd": 4166.7
+          "mmd": 3000
         },
         {
           "notional_usd_threshold": "9223372036854.775",
-          "max_leverage": 2,
-          "mmr": 0.25,
-          "mmd": 204166.7
+          "max_leverage": 5,
+          "mmr": 0.1,
+          "mmd": 53000
         }
       ],
-      "growth_mode": true,
-      "listed_at_block_timestamp": 1777295461792
-    },
-    {
-      "id": 18,
-      "name": "AAPL-PERP",
-      "price_index": "AAPL/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "settlement_currency": 1,
-      "only_isolated": false,
-      "max_leverage": 20,
-      "delisted": false,
-      "min_notional_usd": 10,
-      "margin_tiers": [
-        {
-          "notional_usd_threshold": "100000",
-          "max_leverage": 20,
-          "mmr": 0.025,
-          "mmd": 0
-        },
-        {
-          "notional_usd_threshold": "200000",
-          "max_leverage": 15,
-          "mmr": 0.033333,
-          "mmd": 833.3
-        },
-        {
-          "notional_usd_threshold": "1000000",
-          "max_leverage": 10,
-          "mmr": 0.05,
-          "mmd": 4166.7
-        },
-        {
-          "notional_usd_threshold": "9223372036854.775",
-          "max_leverage": 2,
-          "mmr": 0.25,
-          "mmd": 204166.7
-        }
-      ],
-      "growth_mode": true,
-      "listed_at_block_timestamp": 1777295342191
+      "growth_mode": false,
+      "listed_at_block_timestamp": 1774453060997
     },
     {
       "id": 14,
@@ -650,89 +342,9 @@
       "listed_at_block_timestamp": 1775137338604
     },
     {
-      "id": 15,
-      "name": "USDJPY-PERP",
-      "price_index": "USDJPY/USDC",
-      "lot_size": 0.01,
-      "tick_size": 0.01,
-      "settlement_currency": 1,
-      "only_isolated": false,
-      "max_leverage": 50,
-      "delisted": false,
-      "min_notional_usd": 10,
-      "margin_tiers": [
-        {
-          "notional_usd_threshold": "25000",
-          "max_leverage": 50,
-          "mmr": 0.01,
-          "mmd": 0
-        },
-        {
-          "notional_usd_threshold": "200000",
-          "max_leverage": 25,
-          "mmr": 0.02,
-          "mmd": 250
-        },
-        {
-          "notional_usd_threshold": "500000",
-          "max_leverage": 10,
-          "mmr": 0.05,
-          "mmd": 6250
-        },
-        {
-          "notional_usd_threshold": "9223372036854.775",
-          "max_leverage": 5,
-          "mmr": 0.1,
-          "mmd": 31250
-        }
-      ],
-      "growth_mode": true,
-      "listed_at_block_timestamp": 1775137393969
-    },
-    {
-      "id": 16,
-      "name": "USA500-PERP",
-      "price_index": "USA500/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.1,
-      "settlement_currency": 1,
-      "only_isolated": false,
-      "max_leverage": 50,
-      "delisted": false,
-      "min_notional_usd": 10,
-      "margin_tiers": [
-        {
-          "notional_usd_threshold": "50000",
-          "max_leverage": 50,
-          "mmr": 0.01,
-          "mmd": 0
-        },
-        {
-          "notional_usd_threshold": "200000",
-          "max_leverage": 25,
-          "mmr": 0.02,
-          "mmd": 500
-        },
-        {
-          "notional_usd_threshold": "500000",
-          "max_leverage": 10,
-          "mmr": 0.05,
-          "mmd": 6500
-        },
-        {
-          "notional_usd_threshold": "9223372036854.775",
-          "max_leverage": 5,
-          "mmr": 0.1,
-          "mmd": 31500
-        }
-      ],
-      "growth_mode": true,
-      "listed_at_block_timestamp": 1775832961559
-    },
-    {
-      "id": 39,
-      "name": "PLTR-PERP",
-      "price_index": "PLTR/USDC",
+      "id": 27,
+      "name": "EWY-PERP",
+      "price_index": "EWY/USDC",
       "lot_size": 0.001,
       "tick_size": 0.01,
       "settlement_currency": 1,
@@ -767,132 +379,12 @@
         }
       ],
       "growth_mode": true,
-      "listed_at_block_timestamp": 1777902148682
+      "listed_at_block_timestamp": 1777649603086
     },
     {
-      "id": 12,
-      "name": "BRENTOIL-PERP",
-      "price_index": "BRENTOIL/USDC",
-      "lot_size": 0.01,
-      "tick_size": 0.01,
-      "settlement_currency": 1,
-      "only_isolated": false,
-      "max_leverage": 20,
-      "delisted": false,
-      "min_notional_usd": 10,
-      "margin_tiers": [
-        {
-          "notional_usd_threshold": "100000",
-          "max_leverage": 20,
-          "mmr": 0.025,
-          "mmd": 0
-        },
-        {
-          "notional_usd_threshold": "200000",
-          "max_leverage": 15,
-          "mmr": 0.033333,
-          "mmd": 833.3
-        },
-        {
-          "notional_usd_threshold": "1000000",
-          "max_leverage": 10,
-          "mmr": 0.05,
-          "mmd": 4166.7
-        },
-        {
-          "notional_usd_threshold": "9223372036854.775",
-          "max_leverage": 2,
-          "mmr": 0.25,
-          "mmd": 204166.7
-        }
-      ],
-      "growth_mode": true,
-      "listed_at_block_timestamp": 1775049757516
-    },
-    {
-      "id": 17,
-      "name": "USA100-PERP",
-      "price_index": "USA100/USDC",
-      "lot_size": 0.0001,
-      "tick_size": 1,
-      "settlement_currency": 1,
-      "only_isolated": false,
-      "max_leverage": 50,
-      "delisted": false,
-      "min_notional_usd": 10,
-      "margin_tiers": [
-        {
-          "notional_usd_threshold": "50000",
-          "max_leverage": 50,
-          "mmr": 0.01,
-          "mmd": 0
-        },
-        {
-          "notional_usd_threshold": "200000",
-          "max_leverage": 25,
-          "mmr": 0.02,
-          "mmd": 500
-        },
-        {
-          "notional_usd_threshold": "500000",
-          "max_leverage": 10,
-          "mmr": 0.05,
-          "mmd": 6500
-        },
-        {
-          "notional_usd_threshold": "9223372036854.775",
-          "max_leverage": 5,
-          "mmr": 0.1,
-          "mmd": 31500
-        }
-      ],
-      "growth_mode": true,
-      "listed_at_block_timestamp": 1776089716383
-    },
-    {
-      "id": 13,
-      "name": "NATGAS-PERP",
-      "price_index": "NATGAS/USDC",
-      "lot_size": 0.1,
-      "tick_size": 0.0001,
-      "settlement_currency": 1,
-      "only_isolated": false,
-      "max_leverage": 20,
-      "delisted": false,
-      "min_notional_usd": 10,
-      "margin_tiers": [
-        {
-          "notional_usd_threshold": "100000",
-          "max_leverage": 20,
-          "mmr": 0.025,
-          "mmd": 0
-        },
-        {
-          "notional_usd_threshold": "200000",
-          "max_leverage": 15,
-          "mmr": 0.033333,
-          "mmd": 833.3
-        },
-        {
-          "notional_usd_threshold": "1000000",
-          "max_leverage": 10,
-          "mmr": 0.05,
-          "mmd": 4166.7
-        },
-        {
-          "notional_usd_threshold": "9223372036854.775",
-          "max_leverage": 2,
-          "mmr": 0.25,
-          "mmd": 204166.7
-        }
-      ],
-      "growth_mode": true,
-      "listed_at_block_timestamp": 1775049821314
-    },
-    {
-      "id": 23,
-      "name": "AMZN-PERP",
-      "price_index": "AMZN/USDC",
+      "id": 19,
+      "name": "NVDA-PERP",
+      "price_index": "NVDA/USDC",
       "lot_size": 0.001,
       "tick_size": 0.01,
       "settlement_currency": 1,
@@ -927,7 +419,7 @@
         }
       ],
       "growth_mode": true,
-      "listed_at_block_timestamp": 1777295568379
+      "listed_at_block_timestamp": 1777295461792
     },
     {
       "id": 24,
@@ -970,46 +462,6 @@
       "listed_at_block_timestamp": 1777295592047
     },
     {
-      "id": 20,
-      "name": "TSLA-PERP",
-      "price_index": "TSLA/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "settlement_currency": 1,
-      "only_isolated": false,
-      "max_leverage": 20,
-      "delisted": false,
-      "min_notional_usd": 10,
-      "margin_tiers": [
-        {
-          "notional_usd_threshold": "100000",
-          "max_leverage": 20,
-          "mmr": 0.025,
-          "mmd": 0
-        },
-        {
-          "notional_usd_threshold": "200000",
-          "max_leverage": 15,
-          "mmr": 0.033333,
-          "mmd": 833.3
-        },
-        {
-          "notional_usd_threshold": "1000000",
-          "max_leverage": 10,
-          "mmr": 0.05,
-          "mmd": 4166.7
-        },
-        {
-          "notional_usd_threshold": "9223372036854.775",
-          "max_leverage": 2,
-          "mmr": 0.25,
-          "mmd": 204166.7
-        }
-      ],
-      "growth_mode": true,
-      "listed_at_block_timestamp": 1777295486891
-    },
-    {
       "id": 28,
       "name": "EWJ-PERP",
       "price_index": "EWJ/USDC",
@@ -1050,38 +502,358 @@
       "listed_at_block_timestamp": 1777650012843
     },
     {
-      "id": 10,
-      "name": "BNB-PERP",
-      "price_index": "BNB/USDC",
+      "id": 20,
+      "name": "TSLA-PERP",
+      "price_index": "TSLA/USDC",
       "lot_size": 0.001,
       "tick_size": 0.01,
       "settlement_currency": 1,
       "only_isolated": false,
-      "max_leverage": 25,
+      "max_leverage": 20,
       "delisted": false,
       "min_notional_usd": 10,
       "margin_tiers": [
         {
           "notional_usd_threshold": "100000",
-          "max_leverage": 25,
-          "mmr": 0.02,
+          "max_leverage": 20,
+          "mmr": 0.025,
           "mmd": 0
+        },
+        {
+          "notional_usd_threshold": "200000",
+          "max_leverage": 15,
+          "mmr": 0.033333,
+          "mmd": 833.3
         },
         {
           "notional_usd_threshold": "1000000",
           "max_leverage": 10,
           "mmr": 0.05,
-          "mmd": 3000
+          "mmd": 4166.7
         },
         {
           "notional_usd_threshold": "9223372036854.775",
+          "max_leverage": 2,
+          "mmr": 0.25,
+          "mmd": 204166.7
+        }
+      ],
+      "growth_mode": true,
+      "listed_at_block_timestamp": 1777295486891
+    },
+    {
+      "id": 22,
+      "name": "META-PERP",
+      "price_index": "META/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "settlement_currency": 1,
+      "only_isolated": false,
+      "max_leverage": 20,
+      "delisted": false,
+      "min_notional_usd": 10,
+      "margin_tiers": [
+        {
+          "notional_usd_threshold": "100000",
+          "max_leverage": 20,
+          "mmr": 0.025,
+          "mmd": 0
+        },
+        {
+          "notional_usd_threshold": "200000",
+          "max_leverage": 15,
+          "mmr": 0.033333,
+          "mmd": 833.3
+        },
+        {
+          "notional_usd_threshold": "1000000",
+          "max_leverage": 10,
+          "mmr": 0.05,
+          "mmd": 4166.7
+        },
+        {
+          "notional_usd_threshold": "9223372036854.775",
+          "max_leverage": 2,
+          "mmr": 0.25,
+          "mmd": 204166.7
+        }
+      ],
+      "growth_mode": true,
+      "listed_at_block_timestamp": 1777295545763
+    },
+    {
+      "id": 5,
+      "name": "SILVER-PERP",
+      "price_index": "SILVER/USDC",
+      "lot_size": 0.01,
+      "tick_size": 0.001,
+      "settlement_currency": 1,
+      "only_isolated": false,
+      "max_leverage": 20,
+      "delisted": false,
+      "min_notional_usd": 10,
+      "margin_tiers": [
+        {
+          "notional_usd_threshold": "100000",
+          "max_leverage": 20,
+          "mmr": 0.025,
+          "mmd": 0
+        },
+        {
+          "notional_usd_threshold": "200000",
+          "max_leverage": 15,
+          "mmr": 0.033333,
+          "mmd": 833.3
+        },
+        {
+          "notional_usd_threshold": "1000000",
+          "max_leverage": 10,
+          "mmr": 0.05,
+          "mmd": 4166.7
+        },
+        {
+          "notional_usd_threshold": "9223372036854.775",
+          "max_leverage": 2,
+          "mmr": 0.25,
+          "mmd": 204166.7
+        }
+      ],
+      "growth_mode": true,
+      "listed_at_block_timestamp": 1770505056092
+    },
+    {
+      "id": 6,
+      "name": "X-PERP",
+      "price_index": "SPACEX/USDC",
+      "lot_size": 0.001,
+      "tick_size": 1,
+      "settlement_currency": 1,
+      "only_isolated": true,
+      "max_leverage": 5,
+      "delisted": false,
+      "min_notional_usd": 10,
+      "margin_tiers": [
+        {
+          "notional_usd_threshold": "10000",
           "max_leverage": 5,
           "mmr": 0.1,
-          "mmd": 53000
+          "mmd": 0
+        },
+        {
+          "notional_usd_threshold": "30000",
+          "max_leverage": 3,
+          "mmr": 0.166666,
+          "mmd": 666.66
+        },
+        {
+          "notional_usd_threshold": "9223372036854.775",
+          "max_leverage": 2,
+          "mmr": 0.25,
+          "mmd": 3166.68
         }
       ],
       "growth_mode": false,
-      "listed_at_block_timestamp": 1774453060997
+      "listed_at_block_timestamp": 1770824303364
+    },
+    {
+      "id": 11,
+      "name": "WTIOIL-PERP",
+      "price_index": "WTIOIL/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "settlement_currency": 1,
+      "only_isolated": false,
+      "max_leverage": 20,
+      "delisted": false,
+      "min_notional_usd": 10,
+      "margin_tiers": [
+        {
+          "notional_usd_threshold": "100000",
+          "max_leverage": 20,
+          "mmr": 0.025,
+          "mmd": 0
+        },
+        {
+          "notional_usd_threshold": "200000",
+          "max_leverage": 15,
+          "mmr": 0.033333,
+          "mmd": 833.3
+        },
+        {
+          "notional_usd_threshold": "1000000",
+          "max_leverage": 10,
+          "mmr": 0.05,
+          "mmd": 4166.7
+        },
+        {
+          "notional_usd_threshold": "9223372036854.775",
+          "max_leverage": 2,
+          "mmr": 0.25,
+          "mmd": 204166.7
+        }
+      ],
+      "growth_mode": true,
+      "listed_at_block_timestamp": 1775049705807
+    },
+    {
+      "id": 13,
+      "name": "NATGAS-PERP",
+      "price_index": "NATGAS/USDC",
+      "lot_size": 0.1,
+      "tick_size": 0.0001,
+      "settlement_currency": 1,
+      "only_isolated": false,
+      "max_leverage": 20,
+      "delisted": false,
+      "min_notional_usd": 10,
+      "margin_tiers": [
+        {
+          "notional_usd_threshold": "100000",
+          "max_leverage": 20,
+          "mmr": 0.025,
+          "mmd": 0
+        },
+        {
+          "notional_usd_threshold": "200000",
+          "max_leverage": 15,
+          "mmr": 0.033333,
+          "mmd": 833.3
+        },
+        {
+          "notional_usd_threshold": "1000000",
+          "max_leverage": 10,
+          "mmr": 0.05,
+          "mmd": 4166.7
+        },
+        {
+          "notional_usd_threshold": "9223372036854.775",
+          "max_leverage": 2,
+          "mmr": 0.25,
+          "mmd": 204166.7
+        }
+      ],
+      "growth_mode": true,
+      "listed_at_block_timestamp": 1775049821314
+    },
+    {
+      "id": 18,
+      "name": "AAPL-PERP",
+      "price_index": "AAPL/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "settlement_currency": 1,
+      "only_isolated": false,
+      "max_leverage": 20,
+      "delisted": false,
+      "min_notional_usd": 10,
+      "margin_tiers": [
+        {
+          "notional_usd_threshold": "100000",
+          "max_leverage": 20,
+          "mmr": 0.025,
+          "mmd": 0
+        },
+        {
+          "notional_usd_threshold": "200000",
+          "max_leverage": 15,
+          "mmr": 0.033333,
+          "mmd": 833.3
+        },
+        {
+          "notional_usd_threshold": "1000000",
+          "max_leverage": 10,
+          "mmr": 0.05,
+          "mmd": 4166.7
+        },
+        {
+          "notional_usd_threshold": "9223372036854.775",
+          "max_leverage": 2,
+          "mmr": 0.25,
+          "mmd": 204166.7
+        }
+      ],
+      "growth_mode": true,
+      "listed_at_block_timestamp": 1777295342191
+    },
+    {
+      "id": 23,
+      "name": "AMZN-PERP",
+      "price_index": "AMZN/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "settlement_currency": 1,
+      "only_isolated": false,
+      "max_leverage": 20,
+      "delisted": false,
+      "min_notional_usd": 10,
+      "margin_tiers": [
+        {
+          "notional_usd_threshold": "100000",
+          "max_leverage": 20,
+          "mmr": 0.025,
+          "mmd": 0
+        },
+        {
+          "notional_usd_threshold": "200000",
+          "max_leverage": 15,
+          "mmr": 0.033333,
+          "mmd": 833.3
+        },
+        {
+          "notional_usd_threshold": "1000000",
+          "max_leverage": 10,
+          "mmr": 0.05,
+          "mmd": 4166.7
+        },
+        {
+          "notional_usd_threshold": "9223372036854.775",
+          "max_leverage": 2,
+          "mmr": 0.25,
+          "mmd": 204166.7
+        }
+      ],
+      "growth_mode": true,
+      "listed_at_block_timestamp": 1777295568379
+    },
+    {
+      "id": 39,
+      "name": "PLTR-PERP",
+      "price_index": "PLTR/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "settlement_currency": 1,
+      "only_isolated": false,
+      "max_leverage": 20,
+      "delisted": false,
+      "min_notional_usd": 10,
+      "margin_tiers": [
+        {
+          "notional_usd_threshold": "100000",
+          "max_leverage": 20,
+          "mmr": 0.025,
+          "mmd": 0
+        },
+        {
+          "notional_usd_threshold": "200000",
+          "max_leverage": 15,
+          "mmr": 0.033333,
+          "mmd": 833.3
+        },
+        {
+          "notional_usd_threshold": "1000000",
+          "max_leverage": 10,
+          "mmr": 0.05,
+          "mmd": 4166.7
+        },
+        {
+          "notional_usd_threshold": "9223372036854.775",
+          "max_leverage": 2,
+          "mmr": 0.25,
+          "mmd": 204166.7
+        }
+      ],
+      "growth_mode": true,
+      "listed_at_block_timestamp": 1777902148682
     },
     {
       "id": 1,
@@ -1158,112 +930,304 @@
       "listed_at_block_timestamp": 1770398897281
     },
     {
-      "id": 6,
-      "name": "X-PERP",
-      "price_index": "SPACEX/USDC",
-      "lot_size": 0.001,
-      "tick_size": 1,
+      "id": 12,
+      "name": "BRENTOIL-PERP",
+      "price_index": "BRENTOIL/USDC",
+      "lot_size": 0.01,
+      "tick_size": 0.01,
       "settlement_currency": 1,
-      "only_isolated": true,
-      "max_leverage": 5,
+      "only_isolated": false,
+      "max_leverage": 20,
       "delisted": false,
       "min_notional_usd": 10,
       "margin_tiers": [
         {
-          "notional_usd_threshold": "10000",
-          "max_leverage": 5,
-          "mmr": 0.1,
+          "notional_usd_threshold": "100000",
+          "max_leverage": 20,
+          "mmr": 0.025,
           "mmd": 0
         },
         {
-          "notional_usd_threshold": "30000",
-          "max_leverage": 3,
-          "mmr": 0.166666,
-          "mmd": 666.66
+          "notional_usd_threshold": "200000",
+          "max_leverage": 15,
+          "mmr": 0.033333,
+          "mmd": 833.3
+        },
+        {
+          "notional_usd_threshold": "1000000",
+          "max_leverage": 10,
+          "mmr": 0.05,
+          "mmd": 4166.7
         },
         {
           "notional_usd_threshold": "9223372036854.775",
           "max_leverage": 2,
           "mmr": 0.25,
-          "mmd": 3166.68
+          "mmd": 204166.7
+        }
+      ],
+      "growth_mode": true,
+      "listed_at_block_timestamp": 1775049757516
+    },
+    {
+      "id": 15,
+      "name": "USDJPY-PERP",
+      "price_index": "USDJPY/USDC",
+      "lot_size": 0.01,
+      "tick_size": 0.01,
+      "settlement_currency": 1,
+      "only_isolated": false,
+      "max_leverage": 50,
+      "delisted": false,
+      "min_notional_usd": 10,
+      "margin_tiers": [
+        {
+          "notional_usd_threshold": "25000",
+          "max_leverage": 50,
+          "mmr": 0.01,
+          "mmd": 0
+        },
+        {
+          "notional_usd_threshold": "200000",
+          "max_leverage": 25,
+          "mmr": 0.02,
+          "mmd": 250
+        },
+        {
+          "notional_usd_threshold": "500000",
+          "max_leverage": 10,
+          "mmr": 0.05,
+          "mmd": 6250
+        },
+        {
+          "notional_usd_threshold": "9223372036854.775",
+          "max_leverage": 5,
+          "mmr": 0.1,
+          "mmd": 31250
+        }
+      ],
+      "growth_mode": true,
+      "listed_at_block_timestamp": 1775137393969
+    },
+    {
+      "id": 17,
+      "name": "USA100-PERP",
+      "price_index": "USA100/USDC",
+      "lot_size": 0.0001,
+      "tick_size": 1,
+      "settlement_currency": 1,
+      "only_isolated": false,
+      "max_leverage": 50,
+      "delisted": false,
+      "min_notional_usd": 10,
+      "margin_tiers": [
+        {
+          "notional_usd_threshold": "50000",
+          "max_leverage": 50,
+          "mmr": 0.01,
+          "mmd": 0
+        },
+        {
+          "notional_usd_threshold": "200000",
+          "max_leverage": 25,
+          "mmr": 0.02,
+          "mmd": 500
+        },
+        {
+          "notional_usd_threshold": "500000",
+          "max_leverage": 10,
+          "mmr": 0.05,
+          "mmd": 6500
+        },
+        {
+          "notional_usd_threshold": "9223372036854.775",
+          "max_leverage": 5,
+          "mmr": 0.1,
+          "mmd": 31500
+        }
+      ],
+      "growth_mode": true,
+      "listed_at_block_timestamp": 1776089716383
+    },
+    {
+      "id": 3,
+      "name": "SOL-PERP",
+      "price_index": "SOL/USDC",
+      "lot_size": 0.01,
+      "tick_size": 0.001,
+      "settlement_currency": 1,
+      "only_isolated": false,
+      "max_leverage": 25,
+      "delisted": false,
+      "min_notional_usd": 10,
+      "margin_tiers": [
+        {
+          "notional_usd_threshold": "100000",
+          "max_leverage": 25,
+          "mmr": 0.02,
+          "mmd": 0
+        },
+        {
+          "notional_usd_threshold": "1000000",
+          "max_leverage": 10,
+          "mmr": 0.05,
+          "mmd": 3000
+        },
+        {
+          "notional_usd_threshold": "9223372036854.775",
+          "max_leverage": 5,
+          "mmr": 0.1,
+          "mmd": 53000
         }
       ],
       "growth_mode": false,
-      "listed_at_block_timestamp": 1770824303364
+      "listed_at_block_timestamp": 1770399598053
+    },
+    {
+      "id": 16,
+      "name": "USA500-PERP",
+      "price_index": "USA500/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.1,
+      "settlement_currency": 1,
+      "only_isolated": false,
+      "max_leverage": 50,
+      "delisted": false,
+      "min_notional_usd": 10,
+      "margin_tiers": [
+        {
+          "notional_usd_threshold": "50000",
+          "max_leverage": 50,
+          "mmr": 0.01,
+          "mmd": 0
+        },
+        {
+          "notional_usd_threshold": "200000",
+          "max_leverage": 25,
+          "mmr": 0.02,
+          "mmd": 500
+        },
+        {
+          "notional_usd_threshold": "500000",
+          "max_leverage": 10,
+          "mmr": 0.05,
+          "mmd": 6500
+        },
+        {
+          "notional_usd_threshold": "9223372036854.775",
+          "max_leverage": 5,
+          "mmr": 0.1,
+          "mmd": 31500
+        }
+      ],
+      "growth_mode": true,
+      "listed_at_block_timestamp": 1775832961559
+    },
+    {
+      "id": 7,
+      "name": "HYPE-PERP",
+      "price_index": "HYPE/USDC",
+      "lot_size": 0.01,
+      "tick_size": 0.001,
+      "settlement_currency": 1,
+      "only_isolated": false,
+      "max_leverage": 25,
+      "delisted": false,
+      "min_notional_usd": 10,
+      "margin_tiers": [
+        {
+          "notional_usd_threshold": "100000",
+          "max_leverage": 25,
+          "mmr": 0.02,
+          "mmd": 0
+        },
+        {
+          "notional_usd_threshold": "1000000",
+          "max_leverage": 10,
+          "mmr": 0.05,
+          "mmd": 3000
+        },
+        {
+          "notional_usd_threshold": "9223372036854.775",
+          "max_leverage": 3,
+          "mmr": 0.166666,
+          "mmd": 119666
+        }
+      ],
+      "growth_mode": false,
+      "listed_at_block_timestamp": 1771244905799
+    },
+    {
+      "id": 8,
+      "name": "XRP-PERP",
+      "price_index": "XRP/USDC",
+      "lot_size": 1,
+      "tick_size": 0.0001,
+      "settlement_currency": 1,
+      "only_isolated": false,
+      "max_leverage": 20,
+      "delisted": false,
+      "min_notional_usd": 10,
+      "margin_tiers": [
+        {
+          "notional_usd_threshold": "100000",
+          "max_leverage": 20,
+          "mmr": 0.025,
+          "mmd": 0
+        },
+        {
+          "notional_usd_threshold": "1000000",
+          "max_leverage": 10,
+          "mmr": 0.05,
+          "mmd": 2500
+        },
+        {
+          "notional_usd_threshold": "9223372036854.775",
+          "max_leverage": 5,
+          "mmr": 0.1,
+          "mmd": 52500
+        }
+      ],
+      "growth_mode": false,
+      "listed_at_block_timestamp": 1771429305465
     }
   ],
   "spot": [
     {
-      "id": 62,
-      "name": "COINx/USDC",
-      "price_index": "COINx/USDC",
-      "lot_size": 0.0001,
+      "id": 41,
+      "name": "JNJx/USDC",
+      "price_index": "JNJx/USDC",
+      "lot_size": 0.001,
       "tick_size": 0.01,
-      "base_asset": 36,
+      "base_asset": 15,
       "quote_asset": 1,
       "stable_pair": false,
       "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290992639
+      "listed_at_block_timestamp": 1778290535610
     },
     {
-      "id": 80,
-      "name": "AXS/USDC",
-      "price_index": "AXS/USDC",
-      "lot_size": 0.01,
-      "tick_size": 0.001,
-      "base_asset": 54,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778593881192
-    },
-    {
-      "id": 89,
-      "name": "PROVE/USDC",
-      "price_index": "PROVE/USDC",
-      "lot_size": 0.1,
-      "tick_size": 0.0001,
-      "base_asset": 64,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594156008
-    },
-    {
-      "id": 90,
-      "name": "UMA/USDC",
-      "price_index": "UMA/USDC",
-      "lot_size": 0.1,
-      "tick_size": 0.001,
-      "base_asset": 65,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594187934
-    },
-    {
-      "id": 25,
-      "name": "SPYx/USDC",
-      "price_index": "SPYx/USDC",
-      "lot_size": 0.0001,
+      "id": 42,
+      "name": "INTCx/USDC",
+      "price_index": "INTCx/USDC",
+      "lot_size": 0.001,
       "tick_size": 0.01,
-      "base_asset": 2,
+      "base_asset": 16,
       "quote_asset": 1,
       "stable_pair": false,
       "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1777557866909
+      "listed_at_block_timestamp": 1778290553667
     },
     {
-      "id": 26,
-      "name": "TSLAx/USDC",
-      "price_index": "TSLAx/USDC",
-      "lot_size": 0.0001,
+      "id": 55,
+      "name": "AVGOx/USDC",
+      "price_index": "AVGOx/USDC",
+      "lot_size": 0.001,
       "tick_size": 0.01,
-      "base_asset": 3,
+      "base_asset": 29,
       "quote_asset": 1,
       "stable_pair": false,
       "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1777559734093
+      "listed_at_block_timestamp": 1778290847187
     },
     {
       "id": 29,
@@ -1314,40 +1278,16 @@
       "listed_at_block_timestamp": 1777656520670
     },
     {
-      "id": 38,
-      "name": "AAPLx/USDC",
-      "price_index": "AAPLx/USDC",
+      "id": 33,
+      "name": "MSTRx/USDC",
+      "price_index": "MSTRx/USDC",
       "lot_size": 0.0001,
       "tick_size": 0.01,
-      "base_asset": 13,
+      "base_asset": 8,
       "quote_asset": 1,
       "stable_pair": false,
       "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1777656645872
-    },
-    {
-      "id": 48,
-      "name": "UNHx/USDC",
-      "price_index": "UNHx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 22,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290688216
-    },
-    {
-      "id": 49,
-      "name": "LINx/USDC",
-      "price_index": "LINx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 23,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290720375
+      "listed_at_block_timestamp": 1777656540717
     },
     {
       "id": 34,
@@ -1362,102 +1302,6 @@
       "listed_at_block_timestamp": 1777656567487
     },
     {
-      "id": 35,
-      "name": "QQQx/USDC",
-      "price_index": "QQQx/USDC",
-      "lot_size": 0.0001,
-      "tick_size": 0.01,
-      "base_asset": 10,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1777656588003
-    },
-    {
-      "id": 36,
-      "name": "GOOGLx/USDC",
-      "price_index": "GOOGLx/USDC",
-      "lot_size": 0.0001,
-      "tick_size": 0.01,
-      "base_asset": 11,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1777656605538
-    },
-    {
-      "id": 37,
-      "name": "GLDx/USDC",
-      "price_index": "GLDx/USDC",
-      "lot_size": 0.0001,
-      "tick_size": 0.01,
-      "base_asset": 12,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1777656627535
-    },
-    {
-      "id": 54,
-      "name": "BACx/USDC",
-      "price_index": "BACx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 28,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290822219
-    },
-    {
-      "id": 55,
-      "name": "AVGOx/USDC",
-      "price_index": "AVGOx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 29,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290847187
-    },
-    {
-      "id": 56,
-      "name": "GMEx/USDC",
-      "price_index": "GMEx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 30,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290871805
-    },
-    {
-      "id": 57,
-      "name": "DHRx/USDC",
-      "price_index": "DHRx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 31,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290892114
-    },
-    {
-      "id": 58,
-      "name": "METAx/USDC",
-      "price_index": "METAx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 32,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290914281
-    },
-    {
       "id": 59,
       "name": "PLTRx/USDC",
       "price_index": "PLTRx/USDC",
@@ -1468,282 +1312,6 @@
       "stable_pair": false,
       "min_size_in_quote_asset": 10,
       "listed_at_block_timestamp": 1778290933045
-    },
-    {
-      "id": 52,
-      "name": "MAx/USDC",
-      "price_index": "MAx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 26,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290779629
-    },
-    {
-      "id": 53,
-      "name": "MRVLx/USDC",
-      "price_index": "MRVLx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 27,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290803532
-    },
-    {
-      "id": 44,
-      "name": "CRWDx/USDC",
-      "price_index": "CRWDx/USDC",
-      "lot_size": 0.0001,
-      "tick_size": 0.01,
-      "base_asset": 18,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290587291
-    },
-    {
-      "id": 45,
-      "name": "HDx/USDC",
-      "price_index": "HDx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 19,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290606836
-    },
-    {
-      "id": 46,
-      "name": "MRKx/USDC",
-      "price_index": "MRKx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 20,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290651621
-    },
-    {
-      "id": 47,
-      "name": "HONx/USDC",
-      "price_index": "HONx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 21,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290668384
-    },
-    {
-      "id": 40,
-      "name": "PYUSD/USDC",
-      "price_index": "PYUSD/USDC",
-      "lot_size": 0.01,
-      "tick_size": 0.00001,
-      "base_asset": 14,
-      "quote_asset": 1,
-      "stable_pair": true,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778245838279
-    },
-    {
-      "id": 41,
-      "name": "JNJx/USDC",
-      "price_index": "JNJx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 15,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290535610
-    },
-    {
-      "id": 42,
-      "name": "INTCx/USDC",
-      "price_index": "INTCx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 16,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290553667
-    },
-    {
-      "id": 43,
-      "name": "ABTx/USDC",
-      "price_index": "ABTx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 17,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290569828
-    },
-    {
-      "id": 78,
-      "name": "PAXG/USDC",
-      "price_index": "PAXG/USDC",
-      "lot_size": 0.0001,
-      "tick_size": 0.01,
-      "base_asset": 52,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778592486731
-    },
-    {
-      "id": 50,
-      "name": "AMZNx/USDC",
-      "price_index": "AMZNx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 24,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290738655
-    },
-    {
-      "id": 51,
-      "name": "LLYx/USDC",
-      "price_index": "LLYx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 25,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290761949
-    },
-    {
-      "id": 66,
-      "name": "GSx/USDC",
-      "price_index": "GSx/USDC",
-      "lot_size": 0.0001,
-      "tick_size": 0.01,
-      "base_asset": 40,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778291065665
-    },
-    {
-      "id": 70,
-      "name": "NFLXx/USDC",
-      "price_index": "NFLXx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 44,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778291142232
-    },
-    {
-      "id": 65,
-      "name": "MCDx/USDC",
-      "price_index": "MCDx/USDC",
-      "lot_size": 0.0001,
-      "tick_size": 0.01,
-      "base_asset": 39,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778291048898
-    },
-    {
-      "id": 67,
-      "name": "JPMx/USDC",
-      "price_index": "JPMx/USDC",
-      "lot_size": 0.0001,
-      "tick_size": 0.01,
-      "base_asset": 41,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778291081694
-    },
-    {
-      "id": 68,
-      "name": "IBMx/USDC",
-      "price_index": "IBMx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 42,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778291098300
-    },
-    {
-      "id": 69,
-      "name": "CMCSAx/USDC",
-      "price_index": "CMCSAx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 43,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778291126730
-    },
-    {
-      "id": 71,
-      "name": "KOx/USDC",
-      "price_index": "KOx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 45,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778291158089
-    },
-    {
-      "id": 72,
-      "name": "CRMx/USDC",
-      "price_index": "CRMx/USDC",
-      "lot_size": 0.0001,
-      "tick_size": 0.01,
-      "base_asset": 46,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778291174450
-    },
-    {
-      "id": 74,
-      "name": "ACNx/USDC",
-      "price_index": "ACNx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 48,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778291208652
-    },
-    {
-      "id": 75,
-      "name": "ABBVx/USDC",
-      "price_index": "ABBVx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 49,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778291227622
     },
     {
       "id": 79,
@@ -1758,40 +1326,16 @@
       "listed_at_block_timestamp": 1778593855475
     },
     {
-      "id": 73,
-      "name": "CVXx/USDC",
-      "price_index": "CVXx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 47,
+      "id": 80,
+      "name": "AXS/USDC",
+      "price_index": "AXS/USDC",
+      "lot_size": 0.01,
+      "tick_size": 0.001,
+      "base_asset": 54,
       "quote_asset": 1,
       "stable_pair": false,
       "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778291190800
-    },
-    {
-      "id": 82,
-      "name": "SYRUP/USDC",
-      "price_index": "SYRUP/USDC",
-      "lot_size": 0.1,
-      "tick_size": 0.0001,
-      "base_asset": 57,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778593947376
-    },
-    {
-      "id": 64,
-      "name": "MSFTx/USDC",
-      "price_index": "MSFTx/USDC",
-      "lot_size": 0.0001,
-      "tick_size": 0.01,
-      "base_asset": 38,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778291026479
+      "listed_at_block_timestamp": 1778593881192
     },
     {
       "id": 81,
@@ -1806,100 +1350,28 @@
       "listed_at_block_timestamp": 1778593909903
     },
     {
-      "id": 83,
-      "name": "USDe/USDC",
-      "price_index": "USDe/USDC",
-      "lot_size": 1,
-      "tick_size": 0.0001,
-      "base_asset": 58,
-      "quote_asset": 1,
-      "stable_pair": true,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778593982033
-    },
-    {
-      "id": 84,
-      "name": "PENDLE/USDC",
-      "price_index": "PENDLE/USDC",
-      "lot_size": 0.1,
-      "tick_size": 0.001,
-      "base_asset": 59,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594013240
-    },
-    {
-      "id": 85,
-      "name": "cbBTC/USDC",
-      "price_index": "cbBTC/USDC",
-      "lot_size": 0.00001,
-      "tick_size": 1,
-      "base_asset": 60,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594040375
-    },
-    {
-      "id": 86,
-      "name": "WLFI/USDC",
-      "price_index": "WLFI/USDC",
+      "id": 82,
+      "name": "SYRUP/USDC",
+      "price_index": "SYRUP/USDC",
       "lot_size": 0.1,
       "tick_size": 0.0001,
-      "base_asset": 61,
+      "base_asset": 57,
       "quote_asset": 1,
       "stable_pair": false,
       "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594068857
+      "listed_at_block_timestamp": 1778593947376
     },
     {
-      "id": 61,
-      "name": "CSCOx/USDC",
-      "price_index": "CSCOx/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 35,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290973417
-    },
-    {
-      "id": 63,
-      "name": "ORCLx/USDC",
-      "price_index": "ORCLx/USDC",
-      "lot_size": 0.0001,
-      "tick_size": 0.01,
-      "base_asset": 37,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778291010090
-    },
-    {
-      "id": 88,
-      "name": "WCT/USDC",
-      "price_index": "WCT/USDC",
+      "id": 89,
+      "name": "PROVE/USDC",
+      "price_index": "PROVE/USDC",
       "lot_size": 0.1,
       "tick_size": 0.0001,
-      "base_asset": 63,
+      "base_asset": 64,
       "quote_asset": 1,
       "stable_pair": false,
       "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594126048
-    },
-    {
-      "id": 91,
-      "name": "ARKM/USDC",
-      "price_index": "ARKM/USDC",
-      "lot_size": 0.0001,
-      "tick_size": 0.0001,
-      "base_asset": 66,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594225517
+      "listed_at_block_timestamp": 1778594156008
     },
     {
       "id": 93,
@@ -1914,162 +1386,6 @@
       "listed_at_block_timestamp": 1778594498199
     },
     {
-      "id": 94,
-      "name": "ENS/USDC",
-      "price_index": "ENS/USDC",
-      "lot_size": 0.01,
-      "tick_size": 0.01,
-      "base_asset": 69,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594521459
-    },
-    {
-      "id": 95,
-      "name": "USDP/USDC",
-      "price_index": "USDP/USDC",
-      "lot_size": 1,
-      "tick_size": 0.0001,
-      "base_asset": 70,
-      "quote_asset": 1,
-      "stable_pair": true,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594537945
-    },
-    {
-      "id": 96,
-      "name": "ONDO/USDC",
-      "price_index": "ONDO/USDC",
-      "lot_size": 0.1,
-      "tick_size": 0.0001,
-      "base_asset": 71,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594565356
-    },
-    {
-      "id": 97,
-      "name": "ENJ/USDC",
-      "price_index": "ENJ/USDC",
-      "lot_size": 0.1,
-      "tick_size": 0.00001,
-      "base_asset": 72,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594592138
-    },
-    {
-      "id": 98,
-      "name": "STRK/USDC",
-      "price_index": "STRK/USDC",
-      "lot_size": 0.01,
-      "tick_size": 0.0001,
-      "base_asset": 73,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594626612
-    },
-    {
-      "id": 87,
-      "name": "USDS/USDC",
-      "price_index": "USDS/USDC",
-      "lot_size": 1,
-      "tick_size": 0.0001,
-      "base_asset": 62,
-      "quote_asset": 1,
-      "stable_pair": true,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594094218
-    },
-    {
-      "id": 100,
-      "name": "COMP/USDC",
-      "price_index": "COMP/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 76,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594694499
-    },
-    {
-      "id": 101,
-      "name": "STG/USDC",
-      "price_index": "STG/USDC",
-      "lot_size": 0.1,
-      "tick_size": 0.0001,
-      "base_asset": 77,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594716739
-    },
-    {
-      "id": 102,
-      "name": "APE/USDC",
-      "price_index": "APE/USDC",
-      "lot_size": 0.01,
-      "tick_size": 0.0001,
-      "base_asset": 78,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594739996
-    },
-    {
-      "id": 103,
-      "name": "SAND/USDC",
-      "price_index": "SAND/USDC",
-      "lot_size": 1,
-      "tick_size": 0.0001,
-      "base_asset": 79,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594761933
-    },
-    {
-      "id": 105,
-      "name": "ETHFI/USDC",
-      "price_index": "ETHFI/USDC",
-      "lot_size": 0.1,
-      "tick_size": 0.001,
-      "base_asset": 81,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594799605
-    },
-    {
-      "id": 106,
-      "name": "UNI/USDC",
-      "price_index": "UNI/USDC",
-      "lot_size": 0.01,
-      "tick_size": 0.001,
-      "base_asset": 82,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594818732
-    },
-    {
-      "id": 109,
-      "name": "LINK/USDC",
-      "price_index": "LINK/USDC",
-      "lot_size": 0.01,
-      "tick_size": 0.01,
-      "base_asset": 85,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594896983
-    },
-    {
       "id": 110,
       "name": "1INCH/USDC",
       "price_index": "1INCH/USDC",
@@ -2082,40 +1398,16 @@
       "listed_at_block_timestamp": 1778594915242
     },
     {
-      "id": 111,
-      "name": "POL/USDC",
-      "price_index": "POL/USDC",
-      "lot_size": 0.1,
-      "tick_size": 0.0001,
-      "base_asset": 87,
+      "id": 114,
+      "name": "GRT/USDC",
+      "price_index": "GRT/USDC",
+      "lot_size": 1,
+      "tick_size": 0.00001,
+      "base_asset": 90,
       "quote_asset": 1,
       "stable_pair": false,
       "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594933001
-    },
-    {
-      "id": 112,
-      "name": "FET/USDC",
-      "price_index": "FET/USDC",
-      "lot_size": 0.1,
-      "tick_size": 0.0001,
-      "base_asset": 88,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594956575
-    },
-    {
-      "id": 113,
-      "name": "ZRO/USDC",
-      "price_index": "ZRO/USDC",
-      "lot_size": 0.01,
-      "tick_size": 0.001,
-      "base_asset": 89,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594973002
+      "listed_at_block_timestamp": 1778594993547
     },
     {
       "id": 115,
@@ -2128,66 +1420,6 @@
       "stable_pair": false,
       "min_size_in_quote_asset": 10,
       "listed_at_block_timestamp": 1778595011878
-    },
-    {
-      "id": 99,
-      "name": "AAVE/USDC",
-      "price_index": "AAVE/USDC",
-      "lot_size": 0.001,
-      "tick_size": 0.01,
-      "base_asset": 75,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594651361
-    },
-    {
-      "id": 108,
-      "name": "LDO/USDC",
-      "price_index": "LDO/USDC",
-      "lot_size": 0.01,
-      "tick_size": 0.0001,
-      "base_asset": 84,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594877682
-    },
-    {
-      "id": 120,
-      "name": "NEXO/USDC",
-      "price_index": "NEXO/USDC",
-      "lot_size": 0.01,
-      "tick_size": 0.001,
-      "base_asset": 96,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778595108739
-    },
-    {
-      "id": 122,
-      "name": "MORPHO/USDC",
-      "price_index": "MORPHO/USDC",
-      "lot_size": 0.01,
-      "tick_size": 0.001,
-      "base_asset": 98,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778595144048
-    },
-    {
-      "id": 123,
-      "name": "SPCXx/USDC",
-      "price_index": "SPCXx/USDC",
-      "lot_size": 0.0001,
-      "tick_size": 0.01,
-      "base_asset": 99,
-      "quote_asset": 1,
-      "stable_pair": false,
-      "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1781606005984
     },
     {
       "id": 116,
@@ -2238,6 +1470,114 @@
       "listed_at_block_timestamp": 1778595089483
     },
     {
+      "id": 120,
+      "name": "NEXO/USDC",
+      "price_index": "NEXO/USDC",
+      "lot_size": 0.01,
+      "tick_size": 0.001,
+      "base_asset": 96,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778595108739
+    },
+    {
+      "id": 121,
+      "name": "SKY/USDC",
+      "price_index": "SKY/USDC",
+      "lot_size": 1,
+      "tick_size": 0.00001,
+      "base_asset": 97,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778595126520
+    },
+    {
+      "id": 35,
+      "name": "QQQx/USDC",
+      "price_index": "QQQx/USDC",
+      "lot_size": 0.0001,
+      "tick_size": 0.01,
+      "base_asset": 10,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1777656588003
+    },
+    {
+      "id": 36,
+      "name": "GOOGLx/USDC",
+      "price_index": "GOOGLx/USDC",
+      "lot_size": 0.0001,
+      "tick_size": 0.01,
+      "base_asset": 11,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1777656605538
+    },
+    {
+      "id": 37,
+      "name": "GLDx/USDC",
+      "price_index": "GLDx/USDC",
+      "lot_size": 0.0001,
+      "tick_size": 0.01,
+      "base_asset": 12,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1777656627535
+    },
+    {
+      "id": 38,
+      "name": "AAPLx/USDC",
+      "price_index": "AAPLx/USDC",
+      "lot_size": 0.0001,
+      "tick_size": 0.01,
+      "base_asset": 13,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1777656645872
+    },
+    {
+      "id": 40,
+      "name": "PYUSD/USDC",
+      "price_index": "PYUSD/USDC",
+      "lot_size": 0.01,
+      "tick_size": 0.00001,
+      "base_asset": 14,
+      "quote_asset": 1,
+      "stable_pair": true,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778245838279
+    },
+    {
+      "id": 62,
+      "name": "COINx/USDC",
+      "price_index": "COINx/USDC",
+      "lot_size": 0.0001,
+      "tick_size": 0.01,
+      "base_asset": 36,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778290992639
+    },
+    {
+      "id": 63,
+      "name": "ORCLx/USDC",
+      "price_index": "ORCLx/USDC",
+      "lot_size": 0.0001,
+      "tick_size": 0.01,
+      "base_asset": 37,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778291010090
+    },
+    {
       "id": 76,
       "name": "HOODx/USDC",
       "price_index": "HOODx/USDC",
@@ -2262,28 +1602,268 @@
       "listed_at_block_timestamp": 1778592414020
     },
     {
-      "id": 33,
-      "name": "MSTRx/USDC",
-      "price_index": "MSTRx/USDC",
+      "id": 78,
+      "name": "PAXG/USDC",
+      "price_index": "PAXG/USDC",
       "lot_size": 0.0001,
       "tick_size": 0.01,
-      "base_asset": 8,
+      "base_asset": 52,
       "quote_asset": 1,
       "stable_pair": false,
       "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1777656540717
+      "listed_at_block_timestamp": 1778592486731
     },
     {
-      "id": 60,
-      "name": "APPx/USDC",
-      "price_index": "APPx/USDC",
-      "lot_size": 0.001,
+      "id": 94,
+      "name": "ENS/USDC",
+      "price_index": "ENS/USDC",
+      "lot_size": 0.01,
       "tick_size": 0.01,
-      "base_asset": 34,
+      "base_asset": 69,
       "quote_asset": 1,
       "stable_pair": false,
       "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778290951531
+      "listed_at_block_timestamp": 1778594521459
+    },
+    {
+      "id": 101,
+      "name": "STG/USDC",
+      "price_index": "STG/USDC",
+      "lot_size": 0.1,
+      "tick_size": 0.0001,
+      "base_asset": 77,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594716739
+    },
+    {
+      "id": 102,
+      "name": "APE/USDC",
+      "price_index": "APE/USDC",
+      "lot_size": 0.01,
+      "tick_size": 0.0001,
+      "base_asset": 78,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594739996
+    },
+    {
+      "id": 103,
+      "name": "SAND/USDC",
+      "price_index": "SAND/USDC",
+      "lot_size": 1,
+      "tick_size": 0.0001,
+      "base_asset": 79,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594761933
+    },
+    {
+      "id": 105,
+      "name": "ETHFI/USDC",
+      "price_index": "ETHFI/USDC",
+      "lot_size": 0.1,
+      "tick_size": 0.001,
+      "base_asset": 81,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594799605
+    },
+    {
+      "id": 108,
+      "name": "LDO/USDC",
+      "price_index": "LDO/USDC",
+      "lot_size": 0.01,
+      "tick_size": 0.0001,
+      "base_asset": 84,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594877682
+    },
+    {
+      "id": 109,
+      "name": "LINK/USDC",
+      "price_index": "LINK/USDC",
+      "lot_size": 0.01,
+      "tick_size": 0.01,
+      "base_asset": 85,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594896983
+    },
+    {
+      "id": 122,
+      "name": "MORPHO/USDC",
+      "price_index": "MORPHO/USDC",
+      "lot_size": 0.01,
+      "tick_size": 0.001,
+      "base_asset": 98,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778595144048
+    },
+    {
+      "id": 71,
+      "name": "KOx/USDC",
+      "price_index": "KOx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 45,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778291158089
+    },
+    {
+      "id": 72,
+      "name": "CRMx/USDC",
+      "price_index": "CRMx/USDC",
+      "lot_size": 0.0001,
+      "tick_size": 0.01,
+      "base_asset": 46,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778291174450
+    },
+    {
+      "id": 73,
+      "name": "CVXx/USDC",
+      "price_index": "CVXx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 47,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778291190800
+    },
+    {
+      "id": 74,
+      "name": "ACNx/USDC",
+      "price_index": "ACNx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 48,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778291208652
+    },
+    {
+      "id": 43,
+      "name": "ABTx/USDC",
+      "price_index": "ABTx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 17,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778290569828
+    },
+    {
+      "id": 44,
+      "name": "CRWDx/USDC",
+      "price_index": "CRWDx/USDC",
+      "lot_size": 0.0001,
+      "tick_size": 0.01,
+      "base_asset": 18,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778290587291
+    },
+    {
+      "id": 45,
+      "name": "HDx/USDC",
+      "price_index": "HDx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 19,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778290606836
+    },
+    {
+      "id": 46,
+      "name": "MRKx/USDC",
+      "price_index": "MRKx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 20,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778290651621
+    },
+    {
+      "id": 66,
+      "name": "GSx/USDC",
+      "price_index": "GSx/USDC",
+      "lot_size": 0.0001,
+      "tick_size": 0.01,
+      "base_asset": 40,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778291065665
+    },
+    {
+      "id": 67,
+      "name": "JPMx/USDC",
+      "price_index": "JPMx/USDC",
+      "lot_size": 0.0001,
+      "tick_size": 0.01,
+      "base_asset": 41,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778291081694
+    },
+    {
+      "id": 69,
+      "name": "CMCSAx/USDC",
+      "price_index": "CMCSAx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 43,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778291126730
+    },
+    {
+      "id": 70,
+      "name": "NFLXx/USDC",
+      "price_index": "NFLXx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 44,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778291142232
+    },
+    {
+      "id": 75,
+      "name": "ABBVx/USDC",
+      "price_index": "ABBVx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 49,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778291227622
     },
     {
       "id": 104,
@@ -2298,28 +1878,424 @@
       "listed_at_block_timestamp": 1778594781763
     },
     {
-      "id": 107,
-      "name": "IMX/USDC",
-      "price_index": "IMX/USDC",
-      "lot_size": 0.01,
-      "tick_size": 0.0001,
-      "base_asset": 83,
+      "id": 25,
+      "name": "SPYx/USDC",
+      "price_index": "SPYx/USDC",
+      "lot_size": 0.0001,
+      "tick_size": 0.01,
+      "base_asset": 2,
       "quote_asset": 1,
       "stable_pair": false,
       "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594859131
+      "listed_at_block_timestamp": 1777557866909
     },
     {
-      "id": 121,
-      "name": "SKY/USDC",
-      "price_index": "SKY/USDC",
-      "lot_size": 1,
-      "tick_size": 0.00001,
-      "base_asset": 97,
+      "id": 26,
+      "name": "TSLAx/USDC",
+      "price_index": "TSLAx/USDC",
+      "lot_size": 0.0001,
+      "tick_size": 0.01,
+      "base_asset": 3,
       "quote_asset": 1,
       "stable_pair": false,
       "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778595126520
+      "listed_at_block_timestamp": 1777559734093
+    },
+    {
+      "id": 97,
+      "name": "ENJ/USDC",
+      "price_index": "ENJ/USDC",
+      "lot_size": 0.1,
+      "tick_size": 0.00001,
+      "base_asset": 72,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594592138
+    },
+    {
+      "id": 61,
+      "name": "CSCOx/USDC",
+      "price_index": "CSCOx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 35,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778290973417
+    },
+    {
+      "id": 47,
+      "name": "HONx/USDC",
+      "price_index": "HONx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 21,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778290668384
+    },
+    {
+      "id": 48,
+      "name": "UNHx/USDC",
+      "price_index": "UNHx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 22,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778290688216
+    },
+    {
+      "id": 49,
+      "name": "LINx/USDC",
+      "price_index": "LINx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 23,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778290720375
+    },
+    {
+      "id": 51,
+      "name": "LLYx/USDC",
+      "price_index": "LLYx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 25,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778290761949
+    },
+    {
+      "id": 54,
+      "name": "BACx/USDC",
+      "price_index": "BACx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 28,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778290822219
+    },
+    {
+      "id": 64,
+      "name": "MSFTx/USDC",
+      "price_index": "MSFTx/USDC",
+      "lot_size": 0.0001,
+      "tick_size": 0.01,
+      "base_asset": 38,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778291026479
+    },
+    {
+      "id": 65,
+      "name": "MCDx/USDC",
+      "price_index": "MCDx/USDC",
+      "lot_size": 0.0001,
+      "tick_size": 0.01,
+      "base_asset": 39,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778291048898
+    },
+    {
+      "id": 68,
+      "name": "IBMx/USDC",
+      "price_index": "IBMx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 42,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778291098300
+    },
+    {
+      "id": 60,
+      "name": "APPx/USDC",
+      "price_index": "APPx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 34,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778290951531
+    },
+    {
+      "id": 90,
+      "name": "UMA/USDC",
+      "price_index": "UMA/USDC",
+      "lot_size": 0.1,
+      "tick_size": 0.001,
+      "base_asset": 65,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594187934
+    },
+    {
+      "id": 91,
+      "name": "ARKM/USDC",
+      "price_index": "ARKM/USDC",
+      "lot_size": 0.0001,
+      "tick_size": 0.0001,
+      "base_asset": 66,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594225517
+    },
+    {
+      "id": 50,
+      "name": "AMZNx/USDC",
+      "price_index": "AMZNx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 24,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778290738655
+    },
+    {
+      "id": 52,
+      "name": "MAx/USDC",
+      "price_index": "MAx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 26,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778290779629
+    },
+    {
+      "id": 53,
+      "name": "MRVLx/USDC",
+      "price_index": "MRVLx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 27,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778290803532
+    },
+    {
+      "id": 112,
+      "name": "FET/USDC",
+      "price_index": "FET/USDC",
+      "lot_size": 0.1,
+      "tick_size": 0.0001,
+      "base_asset": 88,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594956575
+    },
+    {
+      "id": 113,
+      "name": "ZRO/USDC",
+      "price_index": "ZRO/USDC",
+      "lot_size": 0.01,
+      "tick_size": 0.001,
+      "base_asset": 89,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594973002
+    },
+    {
+      "id": 123,
+      "name": "SPCXx/USDC",
+      "price_index": "SPCXx/USDC",
+      "lot_size": 0.0001,
+      "tick_size": 0.01,
+      "base_asset": 99,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1781606005984
+    },
+    {
+      "id": 95,
+      "name": "USDP/USDC",
+      "price_index": "USDP/USDC",
+      "lot_size": 1,
+      "tick_size": 0.0001,
+      "base_asset": 70,
+      "quote_asset": 1,
+      "stable_pair": true,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594537945
+    },
+    {
+      "id": 96,
+      "name": "ONDO/USDC",
+      "price_index": "ONDO/USDC",
+      "lot_size": 0.1,
+      "tick_size": 0.0001,
+      "base_asset": 71,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594565356
+    },
+    {
+      "id": 98,
+      "name": "STRK/USDC",
+      "price_index": "STRK/USDC",
+      "lot_size": 0.01,
+      "tick_size": 0.0001,
+      "base_asset": 73,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594626612
+    },
+    {
+      "id": 99,
+      "name": "AAVE/USDC",
+      "price_index": "AAVE/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 75,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594651361
+    },
+    {
+      "id": 100,
+      "name": "COMP/USDC",
+      "price_index": "COMP/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 76,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594694499
+    },
+    {
+      "id": 56,
+      "name": "GMEx/USDC",
+      "price_index": "GMEx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 30,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778290871805
+    },
+    {
+      "id": 57,
+      "name": "DHRx/USDC",
+      "price_index": "DHRx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 31,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778290892114
+    },
+    {
+      "id": 58,
+      "name": "METAx/USDC",
+      "price_index": "METAx/USDC",
+      "lot_size": 0.001,
+      "tick_size": 0.01,
+      "base_asset": 32,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778290914281
+    },
+    {
+      "id": 83,
+      "name": "USDe/USDC",
+      "price_index": "USDe/USDC",
+      "lot_size": 1,
+      "tick_size": 0.0001,
+      "base_asset": 58,
+      "quote_asset": 1,
+      "stable_pair": true,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778593982033
+    },
+    {
+      "id": 84,
+      "name": "PENDLE/USDC",
+      "price_index": "PENDLE/USDC",
+      "lot_size": 0.1,
+      "tick_size": 0.001,
+      "base_asset": 59,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594013240
+    },
+    {
+      "id": 85,
+      "name": "cbBTC/USDC",
+      "price_index": "cbBTC/USDC",
+      "lot_size": 0.00001,
+      "tick_size": 1,
+      "base_asset": 60,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594040375
+    },
+    {
+      "id": 86,
+      "name": "WLFI/USDC",
+      "price_index": "WLFI/USDC",
+      "lot_size": 0.1,
+      "tick_size": 0.0001,
+      "base_asset": 61,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594068857
+    },
+    {
+      "id": 87,
+      "name": "USDS/USDC",
+      "price_index": "USDS/USDC",
+      "lot_size": 1,
+      "tick_size": 0.0001,
+      "base_asset": 62,
+      "quote_asset": 1,
+      "stable_pair": true,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594094218
+    },
+    {
+      "id": 88,
+      "name": "WCT/USDC",
+      "price_index": "WCT/USDC",
+      "lot_size": 0.1,
+      "tick_size": 0.0001,
+      "base_asset": 63,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594126048
     },
     {
       "id": 92,
@@ -2334,16 +2310,40 @@
       "listed_at_block_timestamp": 1778594264772
     },
     {
-      "id": 114,
-      "name": "GRT/USDC",
-      "price_index": "GRT/USDC",
-      "lot_size": 1,
-      "tick_size": 0.00001,
-      "base_asset": 90,
+      "id": 111,
+      "name": "POL/USDC",
+      "price_index": "POL/USDC",
+      "lot_size": 0.1,
+      "tick_size": 0.0001,
+      "base_asset": 87,
       "quote_asset": 1,
       "stable_pair": false,
       "min_size_in_quote_asset": 10,
-      "listed_at_block_timestamp": 1778594993547
+      "listed_at_block_timestamp": 1778594933001
+    },
+    {
+      "id": 106,
+      "name": "UNI/USDC",
+      "price_index": "UNI/USDC",
+      "lot_size": 0.01,
+      "tick_size": 0.001,
+      "base_asset": 82,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594818732
+    },
+    {
+      "id": 107,
+      "name": "IMX/USDC",
+      "price_index": "IMX/USDC",
+      "lot_size": 0.01,
+      "tick_size": 0.0001,
+      "base_asset": 83,
+      "quote_asset": 1,
+      "stable_pair": false,
+      "min_size_in_quote_asset": 10,
+      "listed_at_block_timestamp": 1778594859131
     }
   ]
 }
