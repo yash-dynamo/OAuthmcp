@@ -118,11 +118,11 @@ export function createServer(ctx: HotstuffContext): McpServer {
       // (not paginated), so we keep only the 5 most recently updated — that's a
       // useful "latest activity" snapshot without shipping a huge table.
       const [summary, positions] = await Promise.all([
-        ctx.info.accountSummary({ user: addr }),
-        ctx.info.positions({ user: addr }),
+        ctx.info.accountSummary({ user: addr as `0x${string}` }),
+        ctx.info.positions({ user: addr as `0x${string}` }),
       ]);
 
-      const latestPositions = [...(positions as Record<string, unknown>[])]
+      const latestPositions = [...(positions as unknown as Record<string, unknown>[])]
         .sort((a, b) => Number(b.updated_at ?? 0) - Number(a.updated_at ?? 0))
         .slice(0, 5);
 

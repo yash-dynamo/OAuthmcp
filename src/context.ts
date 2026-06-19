@@ -16,12 +16,13 @@
 // ═══════════════════════════════════════════════════════════════════════════
 
 import {
-    HttpTransport,    
-    InfoClient,       
-    ExchangeClient,   
-    ENDPOINTS_URLS,   
+    HttpTransport,
+    InfoClient,
+    ExchangeClient,
+    ENDPOINTS_URLS,
   } from "@hotstuff-labs/ts-sdk";
   import { privateKeyToAccount } from "viem/accounts";
+  import type { LocalAccount } from "viem";
   import type { ServerConfig, CredentialOverrides } from "./config.ts";
   import { parsePrivateKey } from "./config.ts";
   
@@ -33,11 +34,11 @@ import {
    * per-call via withCredentialOverrides without rebuilding the server.
    */
   export interface HotstuffContext {
-    config: ServerConfig;                   // The config that produced this context
-    transport: HttpTransport;               // Shared HTTP transport
-    info: InfoClient;                       // Read-only Hotstuff API client
-    exchange: ExchangeClient | undefined;   // Write client — undefined if no signing key
-    signerAddress: string | undefined;      // Derived from agentprivate key 
+    config: ServerConfig;
+    transport: HttpTransport;
+    info: InfoClient<HttpTransport>;
+    exchange: ExchangeClient<HttpTransport, LocalAccount> | undefined;
+    signerAddress: string | undefined;
   }
   
   // ── Internal builders ─────────────────────────────────────────────────────
@@ -76,7 +77,7 @@ import {
    * Fresh trading ExchangeClient — mirrors SDK setupTradingClient().
    * Uses its own HttpTransport so info reads cannot share fetch state with signing.
    */
-  export function createTradingExchange(config: ServerConfig): ExchangeClient {
+  export function createTradingExchange(config: ServerConfig): ExchangeClient<HttpTransport, LocalAccount> {
     const signingKey = config.agentPrivateKey;
     if (!signingKey) {
       throw new Error("agentPrivateKey is required for trading");
@@ -122,7 +123,7 @@ import {
     const info = new InfoClient({ transport });
   
     // Step 4: ExchangeClient — optional, built only if a signing key is available
-    let exchange: ExchangeClient | undefined;
+    let exchange: ExchangeClient<HttpTransport, LocalAccount> | undefined;
     let signerAddress: string | undefined;
   
     // Prefer agentPrivateKey (trading key)
@@ -194,7 +195,7 @@ import {
    * Throws a clear, user-facing error if no signing key is configured.
    * Tools call this before any write operation.
    */
-  export function requireExchange(ctx: HotstuffContext): ExchangeClient {
+  export function requireExchange(ctx: HotstuffContext): ExchangeClient<HttpTransport, LocalAccount> {
     if (!ctx.exchange) {
       throw new Error(
         "This tool requires a trading signing key. " +

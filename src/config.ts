@@ -108,12 +108,10 @@ export interface ServerConfig {
 
   export function loadBaseConfig(): ServerConfig {
     return {
-      // Port: check PORT first (Heroku/Railway standard), then our specific var, then default
       port: envNum("PORT", envNum("HOTSTUFF_MCP_PORT", 3100)),
-  
-      // Auth token
 
-  
+      authToken: undefined,
+
       // Account address: 0x-prefixed Ethereum address
       accountAddress: envStr("HOTSTUFF_ACCOUNT_ADDRESS"),
   

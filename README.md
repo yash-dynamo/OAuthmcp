@@ -1,4 +1,5 @@
 ## on linux first run:
+rem, its like "i will find your mcp config and kill them!" so it can disturb pre mcp if you hjave connected
 find ~ -name "mcp.json" -type f -delete
 
 then,
@@ -18,11 +19,11 @@ then,
 } 
 
 ## Tasks:
-1) basic skeleton working
+1) basic skeleton working (done)
 2) Work on states so for per user session, same data can be shared across not calling sdk again
-3) actions,index,schema for info, exchange, etc for structuring
+3) actions,index,schema for info, exchange, etc for structuring (done)
 4) add a structure for system prompt to handle 
-5) research on low computation , but more on hit ratio
+5) research on low computation , but more on hit ratio- sub task 1) optimise for stdio open source and 2) for http transport 
 
 6) Auth
 
