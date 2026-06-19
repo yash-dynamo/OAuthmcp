@@ -84,8 +84,8 @@ function hydrate(file: InstrumentsFile): void {
 export async function refreshInstruments(ctx: HotstuffContext): Promise<void> {
   const result = await ctx.info.instruments({ type: "all" });
 
-  const perps = Array.isArray(result.perps) ? (result.perps as Record<string, unknown>[]) : [];
-  const spot  = Array.isArray(result.spot)  ? (result.spot  as Record<string, unknown>[]) : [];
+  const perps = Array.isArray(result.perps) ? (result.perps as unknown as Record<string, unknown>[]) : [];
+  const spot  = Array.isArray(result.spot)  ? (result.spot  as unknown as Record<string, unknown>[]) : [];
 
   const file: InstrumentsFile = {
     updatedAt: new Date().toISOString(),
