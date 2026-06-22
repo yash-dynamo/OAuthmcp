@@ -37,11 +37,13 @@ import { SSEServerTransport } from "@modelcontextprotocol/sdk/server/sse.js";
 import { loadBaseConfig, mergeCredentials, redactConfig } from "./src/config.ts";
 import { createContext }  from "./src/context.ts";
 import { createServer }   from "./server.ts";
+import { getStateManager, initStateManager } from "./src/cache/state-manager.ts";
 
 // ── Startup ────────────────────────────────────────────────────────────────
 
 // Load config once from env at startup (not per-request)
 const baseConfig = loadBaseConfig();
+initStateManager({ maxMb: baseConfig.cacheMaxMb });
 
 // Log safe (redacted) config so you can verify env is loaded correctly
 console.log("[hotstuff-mcp] Starting with config:", redactConfig(baseConfig));
@@ -97,9 +99,10 @@ function sendError(res: http.ServerResponse, status: number, message: string): v
 function handleHealth(res: http.ServerResponse): void {
   sendJson(res, 200, {
     status:   "ok",
-    sessions: sessions.size,     // Number of active SSE connections
-    ts:       Date.now(),         // Unix milliseconds — freshness indicator
+    sessions: sessions.size,
+    ts:       Date.now(),
     version:  "0.1.0",
+    cache:    getStateManager().stats(),
   });
 }
 

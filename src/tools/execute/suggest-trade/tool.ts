@@ -9,6 +9,7 @@ import { resolveInstrumentId } from "../../../helpers/resolvers.ts";
 import { toAssetSize }         from "../../../helpers/normalizers.ts";
 import { formatTradeSignal }   from "../../../helpers/markdown.ts";
 import { WIDGET_ANNOTATION, NETWORK } from "../../../constants.ts";
+import * as infoService        from "../../../services/info-service.ts";
 import { suggestTradeSchema }  from "./schema.ts";
 
 export function registerSuggestTrade(server: McpServer, getCtx: () => HotstuffContext) {
@@ -31,9 +32,8 @@ export function registerSuggestTrade(server: McpServer, getCtx: () => HotstuffCo
 
         let price = markPrice;
         if (!price) {
-          const ticker = await ctx.info.ticker({ symbol });
-          const tickerObj = ticker as unknown as Record<string, unknown>;
-          price = Number(tickerObj.markPrice ?? tickerObj.lastPrice ?? 0);
+          const ticker = await infoService.getTicker(ctx, symbol) as unknown as Record<string, unknown>;
+          price = Number(ticker.markPrice ?? ticker.lastPrice ?? 0);
         }
         if (!price || price <= 0) {
           return toolError(`Cannot resolve mark price for ${symbol}. Pass markPrice explicitly.`);

@@ -8,6 +8,7 @@ import {
 import { formatPortfolioSummary } from "../../../helpers/markdown.ts";
 import { resolveUser }            from "../../../helpers/resolvers.ts";
 import { WIDGET_ANNOTATION, NETWORK } from "../../../constants.ts";
+import * as infoService           from "../../../services/info-service.ts";
 import { getPortfolioSchema }     from "./schema.ts";
 
 export function registerGetPortfolio(server: McpServer, getCtx: () => HotstuffContext) {
@@ -34,7 +35,7 @@ export function registerGetPortfolio(server: McpServer, getCtx: () => HotstuffCo
           return credentialRequest(["accountAddress"]);
         }
 
-        const summary = await ctx.info.accountSummary({ user: userAddr as `0x${string}` });
+        const summary = await infoService.getAccountSummary(ctx, userAddr);
 
         const data = {
           network: NETWORK,

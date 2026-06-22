@@ -8,6 +8,7 @@ import {
 import { formatAllocation }     from "../../../helpers/markdown.ts";
 import { resolveUser }          from "../../../helpers/resolvers.ts";
 import { WIDGET_ANNOTATION, NETWORK } from "../../../constants.ts";
+import * as infoService         from "../../../services/info-service.ts";
 import { showPortfolioChartSchema } from "./schema.ts";
 
 export function registerShowPortfolioChart(server: McpServer, getCtx: () => HotstuffContext) {
@@ -33,7 +34,7 @@ export function registerShowPortfolioChart(server: McpServer, getCtx: () => Hots
           return credentialRequest(["accountAddress"]);
         }
 
-        const positions = await ctx.info.positions({ user: userAddr as `0x${string}` }) as unknown as Record<string, unknown>[];
+        const positions = await infoService.getPositions(ctx, userAddr) as unknown as Record<string, unknown>[];
 
         const latest = [...positions]
           .sort((a, b) => Number(b.updated_at ?? 0) - Number(a.updated_at ?? 0))

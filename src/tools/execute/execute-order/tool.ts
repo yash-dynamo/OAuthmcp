@@ -9,6 +9,7 @@ import {
 import { WRITE_ANNOTATION, NETWORK } from "../../../constants.ts";
 import { applyCredOverrides }   from "../../credentials.ts";
 import { buildBase, toSdkOrder } from "../../order.ts";
+import { notifyExecution }      from "../../../services/exchange-service.ts";
 import { executeOrderSchema }   from "./schema.ts";
 
 export function registerExecuteOrder(server: McpServer, getCtx: () => HotstuffContext) {
@@ -52,6 +53,13 @@ export function registerExecuteOrder(server: McpServer, getCtx: () => HotstuffCo
         const result = await exchange.placeOrder({
           orders: sdkOrders,
           ...base,
+        });
+
+        // Bust account + affected market keys after a successful order placement
+        notifyExecution({
+          action:         "execute_order",
+          accountAddress: ctx.config.accountAddress!,
+          instrumentIds:  sdkOrders.map((o) => o.instrumentId),
         });
 
         return ok({

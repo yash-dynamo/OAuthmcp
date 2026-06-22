@@ -22,6 +22,7 @@ import { join }                from "node:path";
 import type { HotstuffContext } from "./src/context.ts";
 import { registerAllTools }    from "./src/tools/index.ts";
 import { NETWORK }             from "./src/constants.ts";
+import * as infoService        from "./src/services/info-service.ts";
 
 /**
  * Create a configured McpServer for one SSE session.
@@ -55,22 +56,18 @@ export function createServer(ctx: HotstuffContext): McpServer {
   // In ChatGPT Apps: the host calls these to populate widget context.
   // In Cursor: you can read them via mcp.resource() if your client supports it.
 
-  // hotstuff://instruments — full instruments list snapshot
+  // hotstuff://instruments — instruments list (served from StateManager cache)
   server.resource(
-    "instruments",                    // Resource name (shown in client UIs)
-    "hotstuff://instruments",         // URI (the identifier clients use to fetch)
-    { mimeType: "application/json" }, // MIME type hint for the host
+    "instruments",
+    "hotstuff://instruments",
+    { mimeType: "application/json" },
     async () => {
-      // Live fetch — instruments list is current at time of resource read
-      const result = await ctx.info.instruments({ type: "all" });
+      const instruments = await infoService.getInstruments(ctx);
       return {
         contents: [{
           uri:      "hotstuff://instruments",
           mimeType: "application/json",
-          text:     JSON.stringify({
-            fetchedAt: new Date().toISOString(),  // Freshness indicator
-            ...result,
-          }),
+          text:     JSON.stringify(instruments),
         }],
       };
     }
@@ -114,12 +111,12 @@ export function createServer(ctx: HotstuffContext): McpServer {
         };
       }
 
-      // Fetch summary + positions in parallel. positions() returns IPosition[]
-      // (not paginated), so we keep only the 5 most recently updated — that's a
-      // useful "latest activity" snapshot without shipping a huge table.
+      // Fetch summary + positions via StateManager (TTL 8 s each).
+      // Positions are not paginated — keep only the 5 most recently updated
+      // for a useful snapshot without shipping a huge table.
       const [summary, positions] = await Promise.all([
-        ctx.info.accountSummary({ user: addr as `0x${string}` }),
-        ctx.info.positions({ user: addr as `0x${string}` }),
+        infoService.getAccountSummary(ctx, addr),
+        infoService.getPositions(ctx, addr),
       ]);
 
       const latestPositions = [...(positions as unknown as Record<string, unknown>[])]

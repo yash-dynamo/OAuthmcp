@@ -1,13 +1,16 @@
 // PURPOSE: Map human inputs to the identifiers the Hotstuff SDK needs.
 //
 //   resolveInstrumentId(ctx, symbol)
-//     "BTC" or "BTC-PERP" → numeric instrumentId (required by chart + trade calls)
-//     HOT PATH: checks the in-memory map first (O(1), no network).
-//     MISS PATH: fetches the full instruments list live from the SDK, rebuilds
-//     the map, and retries — so newly listed instruments are available immediately
-//     with no waiting period.
-//     The JSON file (src/data/instruments.json) is written after each live fetch
-//     for debugging and inspection; it is NOT used as the source of truth.
+//     "BTC" or "BTC-PERP" → numeric instrumentId
+//     HOT PATH: module-level symbolMap hit — O(1), no network.
+//     MISS PATH: fetches via StateManager (cache or live SDK), rebuilds map.
+//
+//   resolveSymbolFromId(id)
+//     numeric instrumentId → symbol string (reverse lookup, best-effort)
+//
+//   getInstrumentsPayload(ctx)
+//     Returns the full instruments payload from StateManager (ref:instruments:all).
+//     Called by infoService.getInstruments and search_markets after migration.
 //
 //   resolveUser(ctx, userArg?)
 //     accountAddress arg | ctx.config.accountAddress → address string
@@ -16,43 +19,38 @@
 
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname }            from "node:path";
+import { getStateManager }          from "../cache/state-manager.ts";
+import { refInstruments }           from "../cache/keys.ts";
 import type { HotstuffContext }     from "../context.ts";
 
-// ── On-disk shape (debug only) ─────────────────────────────────────────────
+// ── Instruments payload type ───────────────────────────────────────────────
 
-interface InstrumentsFile {
-  updatedAt: string;                       // ISO timestamp of last fetch
-  byName:    Record<string, number>;       // UPPERCASE name/base → instrumentId
-  perps:     Record<string, unknown>[];    // Raw IPerpInstrument[]
-  spot:      Record<string, unknown>[];    // Raw ISpotInstrument[]
+export interface InstrumentsPayload {
+  updatedAt: string;
+  byName: Record<string, number>;   // UPPERCASE name/base → instrumentId
+  perps:  Record<string, unknown>[];
+  spot:   Record<string, unknown>[];
 }
 
-// Written after every live fetch so the file always reflects the latest state.
-// Path: src/data/instruments.json (import.meta.dir = src/helpers → up one level).
+// Path for the debug snapshot (written after every live fetch).
+// import.meta.dir = src/helpers → up one level = src
 const DEBUG_FILE = join(import.meta.dir, "..", "data", "instruments.json");
 
-// ── In-memory state ────────────────────────────────────────────────────────
+// ── Module-level derived maps (rebuilt on every instruments fetch) ─────────
 
-// O(1) lookup map: UPPERCASE name/base → instrumentId.
-// Populated on the first cache miss; hits are free after that.
-let instrumentMap = new Map<string, number>();
+// O(1) forward lookup: UPPERCASE symbol → instrumentId
+let symbolMap = new Map<string, number>();
 
-// Full instruments payload kept in memory for search_markets (no extra SDK call).
-let instrumentsData: InstrumentsFile | null = null;
+// O(1) reverse lookup: instrumentId → canonical symbol name
+let idToSymbol = new Map<number, string>();
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-
-// Build the lookup map from raw perps + spot arrays.
-// Adds two keys per instrument:
-//   full name  ("BTC-PERP") → id  (canonical, always added)
-//   base symbol ("BTC")     → id  (only if unset, so perps win over spot)
 function buildByName(
   perps: Record<string, unknown>[],
-  spot:  Record<string, unknown>[]
+  spot:  Record<string, unknown>[],
 ): Record<string, number> {
   const byName: Record<string, number> = {};
 
-  for (const list of [perps, spot]) {          // perps first → base resolves to perp
+  for (const list of [perps, spot]) {    // perps first → base symbol resolves to perp
     for (const inst of list) {
       const id   = Number(inst.id);
       const name = String(inst.name ?? "").toUpperCase();
@@ -63,102 +61,132 @@ function buildByName(
       if (base && byName[base] === undefined) byName[base] = id;
     }
   }
-
   return byName;
 }
 
-function hydrate(file: InstrumentsFile): void {
-  instrumentsData = file;
-  instrumentMap   = new Map(Object.entries(file.byName).map(([k, v]) => [k, v]));
+function hydrate(payload: InstrumentsPayload): void {
+  symbolMap  = new Map(Object.entries(payload.byName).map(([k, v]) => [k, v]));
+  idToSymbol = new Map(
+    Object.entries(payload.byName)
+      .filter(([k]) => k.includes("-"))    // only canonical names (e.g. "BTC-PERP"), not bases
+      .map(([k, v]) => [v, k] as [number, string])
+  );
 }
 
-// ── Live fetch from SDK ────────────────────────────────────────────────────
+// ── Live fetcher (called by StateManager on cache miss / expiry) ───────────
 
-/**
- * Fetch the full instruments list from the Hotstuff API, rebuild the
- * in-memory map, and write the result to instruments.json for debugging.
- *
- * Called automatically on every cache miss in resolveInstrumentId, so new
- * listings are available immediately without any scheduled refresh.
- */
-export async function refreshInstruments(ctx: HotstuffContext): Promise<void> {
+async function fetchInstruments(ctx: HotstuffContext): Promise<InstrumentsPayload> {
   const result = await ctx.info.instruments({ type: "all" });
 
-  const perps = Array.isArray(result.perps) ? (result.perps as unknown as Record<string, unknown>[]) : [];
-  const spot  = Array.isArray(result.spot)  ? (result.spot  as unknown as Record<string, unknown>[]) : [];
+  const perps = Array.isArray(result.perps)
+    ? (result.perps as unknown as Record<string, unknown>[])
+    : [];
+  const spot  = Array.isArray(result.spot)
+    ? (result.spot  as unknown as Record<string, unknown>[])
+    : [];
 
-  const file: InstrumentsFile = {
+  const payload: InstrumentsPayload = {
     updatedAt: new Date().toISOString(),
     byName:    buildByName(perps, spot),
     perps,
     spot,
   };
 
-  // Persist for debugging/inspection — not used as a source of truth on startup.
-  mkdirSync(dirname(DEBUG_FILE), { recursive: true });
-  writeFileSync(DEBUG_FILE, JSON.stringify(file, null, 2), "utf-8");
+  // Rebuild derived maps from fresh data before returning
+  hydrate(payload);
 
-  hydrate(file);
+  // Persist for debugging — NOT used as source of truth on startup
+  mkdirSync(dirname(DEBUG_FILE), { recursive: true });
+  writeFileSync(DEBUG_FILE, JSON.stringify(payload, null, 2), "utf-8");
 
   console.log(
-    `[resolvers] Instruments fetched: ${perps.length} perps, ${spot.length} spot ` +
-    `(${Object.keys(file.byName).length} lookup keys).`
+    `[resolvers] Instruments fetched: ${perps.length} perps, ${spot.length} spot` +
+    ` (${Object.keys(payload.byName).length} lookup keys).`,
   );
+
+  return payload;
 }
 
-// ── Lookups ────────────────────────────────────────────────────────────────
+// ── Public API ─────────────────────────────────────────────────────────────
+
+/**
+ * Fetch (or serve from cache) the full instruments payload.
+ * Stored under "ref:instruments:all" with a 15-minute TTL.
+ * The StateManager handles deduplication of concurrent fetches.
+ */
+export async function getInstrumentsPayload(ctx: HotstuffContext): Promise<InstrumentsPayload> {
+  const payload = await getStateManager().get(
+    refInstruments(),
+    () => fetchInstruments(ctx),
+  );
+  // Ensure the local maps stay in sync when the StateManager serves a cached payload
+  // (hydrate is idempotent and fast — just rebuilds two Maps)
+  hydrate(payload);
+  return payload;
+}
+
+/**
+ * For backwards-compat with search_markets until it migrates to infoService.
+ * Returns null before the first instruments fetch in this process.
+ */
+export function getInstrumentsData(): InstrumentsPayload | null {
+  return symbolMap.size > 0
+    ? { updatedAt: "", byName: Object.fromEntries(symbolMap), perps: [], spot: [] }
+    : null;
+}
 
 /**
  * Resolve a symbol string to its numeric instrumentId.
  *
- * HOT PATH  — in-memory map hit:  synchronous O(1), no network call.
- * MISS PATH — map miss:           fetches the full instruments list from the SDK,
- *             rebuilds the map (new listings instantly available), retries once.
+ * HOT PATH  — module-level map hit: O(1), no network.
+ * MISS PATH — fetch via StateManager (cache if warm, live SDK if cold), rebuild map.
  *
  * Accepts full name ("BTC-PERP") or base symbol ("BTC"). Case-insensitive.
- * Called by: show_chart, suggest_trade.
  */
 export async function resolveInstrumentId(
   ctx:    HotstuffContext,
-  symbol: string
+  symbol: string,
 ): Promise<number> {
   const key = symbol.trim().toUpperCase();
 
-  // Hot path — already in the map.
-  const cached = instrumentMap.get(key);
+  const cached = symbolMap.get(key);
   if (cached !== undefined) return cached;
 
-  // Miss path — fetch live from the SDK and rebuild the map.
-  // This handles both "never loaded" and "instrument added after last fetch".
-  await refreshInstruments(ctx);
+  // Not in local map — fetch (or use StateManager cache) to populate it
+  await getInstrumentsPayload(ctx);
 
-  const id = instrumentMap.get(key);
+  const id = symbolMap.get(key);
   if (id !== undefined) return id;
 
-  // Symbol genuinely doesn't exist even after a fresh fetch.
+  // Symbol still missing after a fresh instruments load — force eviction and retry once
+  getStateManager().invalidate({ layer: "reference", keys: ["instruments"] });
+  await getInstrumentsPayload(ctx);
+
+  const idRetry = symbolMap.get(key);
+  if (idRetry !== undefined) return idRetry;
+
   throw new Error(
     `Unknown symbol "${symbol}". ` +
-    `Use the search_markets tool to find valid symbols (e.g. "BTC-PERP").`
+    `Use the search_markets tool to find valid symbols (e.g. "BTC-PERP").`,
   );
 }
 
 /**
- * Return the in-memory instruments payload (perps + spot + updatedAt), or null
- * before the first live fetch. Lets search_markets serve from cache.
+ * Reverse lookup: instrumentId → canonical symbol name (e.g. "BTC-PERP").
+ * Returns undefined if the instruments list has not been loaded yet or if the
+ * id is not found. Used by write-tool invalidation to map order ids to symbols.
  */
-export function getInstrumentsData(): InstrumentsFile | null {
-  return instrumentsData;
+export function resolveSymbolFromId(id: number): string | undefined {
+  return idToSymbol.get(id);
 }
-
-// ── User resolver ─────────────────────────────────────────────────────────
 
 /**
  * Resolve the account address for info (read) calls.
  *
- * Priority order:
- *   1. userArg — explicit address passed as a tool argument (highest priority)
+ * Priority:
+ *   1. userArg — explicit address passed as a tool argument
  *   2. ctx.config.accountAddress — from env or session header
- *   3. Throws a descriptive error with instructions on how to fix
+ *   3. Throws with instructions on how to fix
  */
 export function resolveUser(ctx: HotstuffContext, userArg?: string): string {
   const addr = userArg?.trim() || ctx.config.accountAddress;
@@ -167,7 +195,7 @@ export function resolveUser(ctx: HotstuffContext, userArg?: string): string {
     throw new Error(
       "Account address is required. " +
       "Pass accountAddress as a tool argument, " +
-      "or add x-hotstuff-account-address to .cursor/mcp.json headers."
+      "or add x-hotstuff-account-address to .cursor/mcp.json headers.",
     );
   }
 

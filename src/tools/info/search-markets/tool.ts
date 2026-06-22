@@ -1,8 +1,8 @@
 import type { McpServer }       from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { HotstuffContext } from "../../../context.ts";
 import { ok, toolError }        from "../../../helpers/results.ts";
-import { getInstrumentsData }   from "../../../helpers/resolvers.ts";
 import { READ_ANNOTATION }      from "../../../constants.ts";
+import * as infoService         from "../../../services/info-service.ts";
 import { searchMarketsSchema }  from "./schema.ts";
 
 export function registerSearchMarkets(server: McpServer, getCtx: () => HotstuffContext) {
@@ -18,18 +18,10 @@ export function registerSearchMarkets(server: McpServer, getCtx: () => HotstuffC
 
     async ({ query, type }) => {
       try {
-        let perps: Record<string, unknown>[];
-        let spot:  Record<string, unknown>[];
-
-        const cached = getInstrumentsData();
-        if (cached) {
-          perps = cached.perps;
-          spot  = cached.spot;
-        } else {
-          const result = await getCtx().info.instruments({ type: "all" });
-          perps = Array.isArray(result.perps) ? (result.perps as unknown as Record<string, unknown>[]) : [];
-          spot  = Array.isArray(result.spot)  ? (result.spot  as unknown as Record<string, unknown>[]) : [];
-        }
+        const ctx = getCtx();
+        const instruments = await infoService.getInstruments(ctx);
+        let perps: Record<string, unknown>[] = instruments.perps;
+        let spot:  Record<string, unknown>[] = instruments.spot;
 
         if (type === "perps") spot  = [];
         if (type === "spot")  perps = [];

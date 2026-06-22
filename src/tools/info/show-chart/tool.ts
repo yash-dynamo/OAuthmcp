@@ -3,6 +3,7 @@ import type { HotstuffContext } from "../../../context.ts";
 import { ok, toolError }        from "../../../helpers/results.ts";
 import { resolveInstrumentId }  from "../../../helpers/resolvers.ts";
 import { READ_ANNOTATION, INTERVAL_MAP, NETWORK } from "../../../constants.ts";
+import * as infoService         from "../../../services/info-service.ts";
 import { showChartSchema }      from "./schema.ts";
 
 export function registerShowChart(server: McpServer, getCtx: () => HotstuffContext) {
@@ -28,13 +29,15 @@ export function registerShowChart(server: McpServer, getCtx: () => HotstuffConte
 
         const instrumentId = await resolveInstrumentId(ctx, symbol);
 
-        const candles = await ctx.info.chart({
-          instrument_id: instrumentId,
+        const candles = await infoService.getChart(
+          ctx,
+          instrumentId,
+          interval,
           resolution,
           chart_type,
           from,
           to,
-        });
+        );
 
         return ok({
           symbol,

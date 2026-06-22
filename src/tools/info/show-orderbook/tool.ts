@@ -2,6 +2,7 @@ import type { McpServer }       from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { HotstuffContext } from "../../../context.ts";
 import { ok, toolError }        from "../../../helpers/results.ts";
 import { READ_ANNOTATION, NETWORK } from "../../../constants.ts";
+import * as infoService         from "../../../services/info-service.ts";
 import { showOrderbookSchema }  from "./schema.ts";
 
 export function registerShowOrderbook(server: McpServer, getCtx: () => HotstuffContext) {
@@ -17,7 +18,7 @@ export function registerShowOrderbook(server: McpServer, getCtx: () => HotstuffC
     async ({ symbol, depth }) => {
       try {
         const ctx = getCtx();
-        const orderbook = await ctx.info.orderbook({ symbol, depth });
+        const orderbook = await infoService.getOrderbook(ctx, symbol, depth);
 
         const data = typeof orderbook === "object" && orderbook !== null
           ? orderbook

@@ -8,6 +8,7 @@ import {
 import { WRITE_ANNOTATION, NETWORK } from "../../../constants.ts";
 import { applyCredOverrides }   from "../../credentials.ts";
 import { buildBase }            from "../../order.ts";
+import { notifyExecution }      from "../../../services/exchange-service.ts";
 import { cancelOrderSchema }    from "./schema.ts";
 
 export function registerCancelOrder(server: McpServer, getCtx: () => HotstuffContext) {
@@ -61,6 +62,23 @@ export function registerCancelOrder(server: McpServer, getCtx: () => HotstuffCon
             });
             break;
         }
+
+        // Resolve affected instrumentIds for market-key invalidation
+        const affectedIds: number[] = [];
+        if (method === "instrument" && instrumentId) {
+          affectedIds.push(instrumentId);
+        } else if ((method === "oid" || method === "cloid") && cancels?.length) {
+          for (const c of cancels) {
+            if (c.instrumentId) affectedIds.push(c.instrumentId);
+          }
+        }
+        // method === "all" → no specific instruments; onExecution will still bust account keys
+
+        notifyExecution({
+          action:         "cancel_order",
+          accountAddress: ctx.config.accountAddress!,
+          instrumentIds:  affectedIds,
+        });
 
         return ok({ success: true, method, network: NETWORK, result });
 

@@ -16,12 +16,13 @@
  * Full server configuration. One instance created at startup from env.
  * A fresh copy (with overrides) is created per SSE session from headers.
  */
-export interface ServerConfig {
+  export interface ServerConfig {
     port: number;                              // HTTP listen port (default 3100)
     authToken: undefined;             
     accountAddress: string | undefined;        // Default Hotstuff account (0x...)
     agentPrivateKey: `0x${string}` | undefined;    // Trading signer key (agent)
     httpTimeoutMs: number;                     // SDK HTTP timeout (default 3000ms)
+    cacheMaxMb: number;                        // Process cache memory budget
     endpoints: EndpointOverrides;              // Optional mainnet URL overrides
   }
   
@@ -122,6 +123,8 @@ export interface ServerConfig {
   
       // SDK HTTP timeout in milliseconds. 3s is aggressive — bump to 6000 on slow networks.
       httpTimeoutMs: envNum("HOTSTUFF_HTTP_TIMEOUT_MS", 3000),
+
+      cacheMaxMb: envNum("HOTSTUFF_CACHE_MAX_MB", 64),
   
       // All endpoint overrides default to undefined → SDK uses its mainnet defaults
       endpoints: {
@@ -179,6 +182,7 @@ export interface ServerConfig {
       accountAddress:   cfg.accountAddress,
       agentPrivateKey:  cfg.agentPrivateKey  ? "0x[REDACTED]" : "(not set)",
       httpTimeoutMs:    cfg.httpTimeoutMs,
+      cacheMaxMb:       cfg.cacheMaxMb,
       endpoints:        cfg.endpoints,
     };
   }

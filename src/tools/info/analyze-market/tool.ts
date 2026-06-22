@@ -3,6 +3,7 @@ import type { HotstuffContext } from "../../../context.ts";
 import { ok, toolError }        from "../../../helpers/results.ts";
 import { normalizeTicker }      from "../../../helpers/normalizers.ts";
 import { READ_ANNOTATION, NETWORK } from "../../../constants.ts";
+import * as infoService         from "../../../services/info-service.ts";
 import { analyzeMarketSchema }  from "./schema.ts";
 
 export function registerAnalyzeMarket(server: McpServer, getCtx: () => HotstuffContext) {
@@ -21,8 +22,8 @@ export function registerAnalyzeMarket(server: McpServer, getCtx: () => HotstuffC
         const ctx = getCtx();
 
         const [ticker, bbo] = await Promise.all([
-          ctx.info.ticker({ symbol }),
-          ctx.info.bbo({ symbol }),
+          infoService.getTicker(ctx, symbol),
+          infoService.getBbo(ctx, symbol),
         ]);
 
         return ok({

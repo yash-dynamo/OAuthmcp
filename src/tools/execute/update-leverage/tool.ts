@@ -7,6 +7,7 @@ import {
 } from "../../../helpers/results.ts";
 import { WRITE_ANNOTATION, NETWORK } from "../../../constants.ts";
 import { applyCredOverrides }   from "../../credentials.ts";
+import { notifyExecution }      from "../../../services/exchange-service.ts";
 import { updateLeverageSchema } from "./schema.ts";
 
 export function registerUpdateLeverage(server: McpServer, getCtx: () => HotstuffContext) {
@@ -38,6 +39,13 @@ export function registerUpdateLeverage(server: McpServer, getCtx: () => Hotstuff
         const result = await exchange.updatePerpInstrumentLeverage({
           instrumentId,
           leverage,
+        });
+
+        // Bust account summary + positions (leverage change affects margin)
+        notifyExecution({
+          action:         "update_leverage",
+          accountAddress: ctx.config.accountAddress!,
+          instrumentIds:  [instrumentId],
         });
 
         return ok({ success: true, instrumentId, leverage, network: NETWORK, result });

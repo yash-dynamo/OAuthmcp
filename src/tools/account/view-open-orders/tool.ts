@@ -7,6 +7,7 @@ import {
 } from "../../../helpers/results.ts";
 import { resolveUser }          from "../../../helpers/resolvers.ts";
 import { READ_ANNOTATION, NETWORK } from "../../../constants.ts";
+import * as infoService         from "../../../services/info-service.ts";
 import { viewOpenOrdersSchema } from "./schema.ts";
 
 export function registerViewOpenOrders(server: McpServer, getCtx: () => HotstuffContext) {
@@ -30,7 +31,7 @@ export function registerViewOpenOrders(server: McpServer, getCtx: () => Hotstuff
           return credentialRequest(["accountAddress"]);
         }
 
-        const orders = await ctx.info.openOrders({ user: userAddr as `0x${string}`, page, limit });
+        const orders = await infoService.getOpenOrders(ctx, userAddr, page, limit);
 
         return ok({
           network: NETWORK,
