@@ -1,22 +1,23 @@
-## on linux first run:
-rem, its like "i will find your mcp config and kill them!" so it can disturb pre mcp if you hjave connected
-find ~ -name "mcp.json" -type f -delete
+## Cursor mcp.json
 
-then,
-## mcp.json ex:
+Use `/mcp` as the MCP server URL. OAuth discovery starts from the 401 challenge
+on this endpoint.
 
+The server defaults to OAuth mode for `/mcp`. Use `OAUTH_MODE=off` only for
+local no-auth development.
+
+```json
 {
   "mcpServers": {
     "hotstuff": {
-      "url": "abcd...xyz/sse",  
-      "headers": {
-        "Authorization": "Bearer your-secret-token",  //can remove
-        "x-hotstuff-account-address": "0xYourAccountAddressHere",
-        "x-hotstuff-agent-private-key": "0xYourAgentPrivateKeyHere"
-      }
+      "url": "https://your-public-host.example/mcp"
     }
   }
-} 
+}
+```
+
+For local no-auth mode, use the same `/mcp` URL and provide credentials through
+env vars or headers as needed.
 
 ## Tasks:
 1) basic skeleton working (done)

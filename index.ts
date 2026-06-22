@@ -1,9 +1,11 @@
 // PURPOSE: HTTP server entry point. Handles SSE session lifecycle.
 //
 // ROUTES:
-//   GET  /health              — uptime probe (no auth required)
-//   GET  /sse                 — open new MCP session → SSEServerTransport
-//   POST /messages?sessionId= — deliver JSON-RPC payload to existing session
+//   GET  /health                              — uptime probe (no auth required)
+//   GET  /.well-known/oauth-protected-resource — OAuth protected-resource metadata
+//   GET  /mcp                                 — open MCP SSE session
+//   POST /mcp                                 — OAuth-protected Streamable HTTP probe
+//   POST /messages?sessionId=                 — deliver JSON-RPC payload to session
 //
 // WHY node:http (not Bun.serve):
 //   @modelcontextprotocol/sdk's SSEServerTransport expects Node.js
@@ -13,8 +15,8 @@
 //   the Node http types SSEServerTransport needs internally.
 //
 // SESSION LIFECYCLE:
-//   1. Client opens GET /sse
-//   2. authenticateRequest() checks bearer token (skipped if no authToken set)
+//   1. Client opens GET /mcp
+//   2. handleAuth() checks OAuth bearer token when OAUTH_MODE=on
 //   3. mergeCredentials() builds session config from headers
 //   4. createContext() builds SDK clients
 //   5. createServer() builds McpServer with all tools
@@ -38,6 +40,19 @@ import { loadBaseConfig, mergeCredentials, redactConfig } from "./src/config.ts"
 import { createContext }  from "./src/context.ts";
 import { createServer }   from "./server.ts";
 import { getStateManager, initStateManager } from "./src/cache/state-manager.ts";
+import {
+  handleAuth,
+  protectedResourceMetadata,
+  type AuthResult,
+} from "./src/auth/index.ts";
+
+// `/mcp` is the canonical URL configured in Cursor and advertised as the
+// OAuth protected resource. This server still uses SSE transport internally:
+// clients open GET /mcp, then POST JSON-RPC envelopes to /messages.
+const MCP_PATH = "/mcp";
+const MESSAGES_PATH = "/messages";
+const METADATA_PATH = "/.well-known/oauth-protected-resource";
+const METADATA_MCP_PATH = "/.well-known/oauth-protected-resource/mcp";
 
 // ── Startup ────────────────────────────────────────────────────────────────
 
@@ -52,7 +67,7 @@ console.log("[hotstuff-mcp] Starting with config:", redactConfig(baseConfig));
 
 // In-memory map of active sessions.
 // Key:   sessionId (UUID string, generated per connection)
-// Value: the SSEServerTransport for that session
+// Value: transport and optional OAuth subject for logging
 //
 // Why only transport (not McpServer)?
 //   McpServer is linked to its transport. The transport is what we need
@@ -60,21 +75,7 @@ console.log("[hotstuff-mcp] Starting with config:", redactConfig(baseConfig));
 //
 // Limitation: in-memory = not distributed. One process only.
 //   For multi-process: use Redis pub/sub or a message broker.
-const sessions = new Map<string, SSEServerTransport>();
-
-// ── Auth helper ────────────────────────────────────────────────────────────
-
-/**
- * Check Bearer token from Authorization header.
- * If baseConfig.authToken is undefined: always returns true (no-auth dev mode).
- * If set: checks exact match — "Bearer <token>".
- */
-function authenticateRequest(req: http.IncomingMessage): boolean {
-  if (!baseConfig.authToken) return true;   // Auth disabled — open server
-
-  const header = req.headers["authorization"] ?? "";
-  return header === `Bearer ${baseConfig.authToken}`;
-}
+const sessions = new Map<string, { transport: SSEServerTransport; userId?: string }>();
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 
@@ -89,9 +90,22 @@ function sendJson(res: http.ServerResponse, status: number, body: unknown): void
 }
 
 /** Write a plain text error and end the response. */
-function sendError(res: http.ServerResponse, status: number, message: string): void {
-  res.writeHead(status, { "Content-Type": "text/plain" });
+function sendError(
+  res: http.ServerResponse,
+  status: number,
+  message: string,
+  headers: http.OutgoingHttpHeaders = {}
+): void {
+  res.writeHead(status, { "Content-Type": "text/plain", ...headers });
   res.end(message);
+}
+
+function sendAuthFailure(res: http.ServerResponse, auth: Extract<AuthResult, { ok: false }>): void {
+  const headers: http.OutgoingHttpHeaders = {};
+  if (auth.wwwAuthenticate) {
+    headers["WWW-Authenticate"] = auth.wwwAuthenticate;
+  }
+  sendError(res, auth.status, auth.message, headers);
 }
 
 // ── Route: GET /health ─────────────────────────────────────────────────────
@@ -106,43 +120,36 @@ function handleHealth(res: http.ServerResponse): void {
   });
 }
 
-// ── Route: GET /sse ────────────────────────────────────────────────────────
+// ── Route: GET /.well-known/oauth-protected-resource ───────────────────────
 
-async function handleSse(
+function handleProtectedResourceMetadata(res: http.ServerResponse): void {
+  sendJson(res, 200, protectedResourceMetadata(baseConfig));
+}
+
+// ── Route: GET /mcp ────────────────────────────────────────────────────────
+
+async function handleMcpSse(
   req: http.IncomingMessage,
-  res: http.ServerResponse
+  res: http.ServerResponse,
+  auth: Extract<AuthResult, { ok: true }>
 ): Promise<void> {
 
-  // Auth check — 401 if token mismatch
-  if (!authenticateRequest(req)) {
-    sendError(res, 401, "Unauthorized: missing or invalid Authorization header.");
-    return;
-  }
-
-  // Build session-specific config by merging credential headers on top of base
-  // This is how Cursor passes per-user credentials without restarting the server
+  // In no-auth mode, Cursor can still pass local credentials as headers.
+  // In OAuth mode, createContext() will prefer token claims for account identity.
   const sessionConfig = mergeCredentials(
     baseConfig,
     req.headers as Record<string, string>  // Node headers are lowercase strings
   );
 
   // Create Hotstuff SDK clients (HttpTransport + InfoClient + optional ExchangeClient)
-  const ctx = createContext(sessionConfig);
+  const ctx = createContext(sessionConfig, auth.session);
 
   // Create a fully configured McpServer with all 18 tools + resources + prompts
   const mcpServer = createServer(ctx);
 
-  // SSEServerTransport:
-  //   - First arg: the path where clients should POST messages.
-  //     This is the relative path — the client combines it with the host.
-  //   - Second arg: the Node ServerResponse — transport takes ownership of it,
-  //     sets "Content-Type: text/event-stream", "Cache-Control: no-cache", etc.,
-  //     and writes SSE frames directly to it.
-  //
-  // The transport also generates a sessionId and sends it in the first SSE event
-  // ("endpoint" event: "data: /messages?sessionId=<uuid>")
-  // so the client knows where to POST its JSON-RPC messages.
-  const transport = new SSEServerTransport("/messages", res);
+  // SSEServerTransport owns the response stream and sends an initial endpoint
+  // event with /messages?sessionId=<uuid>, which the client uses for JSON-RPC.
+  const transport = new SSEServerTransport(MESSAGES_PATH, res);
 
   // Store transport keyed by sessionId (set by SSEServerTransport internally)
   // We read it after connect() because SSEServerTransport assigns sessionId
@@ -151,11 +158,15 @@ async function handleSse(
 
   // After connect, transport.sessionId is available
   const sessionId = transport.sessionId;
-  sessions.set(sessionId, transport);
+  sessions.set(sessionId, {
+    transport,
+    userId: auth.session?.claims.sub,
+  });
 
   console.log(
-    `[sse]  session opened: ${sessionId}` +
-    ` | account: ${sessionConfig.accountAddress ?? "anon"}` +
+    `[mcp]  session opened: ${sessionId}` +
+    ` | user: ${auth.session?.claims.sub ?? "none"}` +
+    ` | account: ${ctx.config.accountAddress ?? "anon"}` +
     ` | signer: ${ctx.signerAddress ?? "none"}` +
     ` | exchange: ${ctx.exchange ? "ready" : "read-only"}`
   );
@@ -164,7 +175,7 @@ async function handleSse(
   // SSEServerTransport calls onclose when the underlying response ends.
   transport.onclose = () => {
     sessions.delete(sessionId);
-    console.log(`[sse]  session closed: ${sessionId}`);
+    console.log(`[mcp]  session closed: ${sessionId}`);
   };
 }
 
@@ -173,14 +184,9 @@ async function handleSse(
 async function handleMessages(
   req: http.IncomingMessage,
   res: http.ServerResponse,
-  url: URL
+  url: URL,
+  auth: Extract<AuthResult, { ok: true }>
 ): Promise<void> {
-
-  // Auth check
-  if (!authenticateRequest(req)) {
-    sendError(res, 401, "Unauthorized");
-    return;
-  }
 
   // Extract sessionId from query string: /messages?sessionId=<uuid>
   const sessionId = url.searchParams.get("sessionId");
@@ -190,8 +196,8 @@ async function handleMessages(
   }
 
   // Look up the transport for this session
-  const transport = sessions.get(sessionId);
-  if (!transport) {
+  const session = sessions.get(sessionId);
+  if (!session) {
     sendError(res, 404, `Session "${sessionId}" not found. The SSE connection may have closed.`);
     return;
   }
@@ -202,7 +208,7 @@ async function handleMessages(
   // Dispatch to the transport — it parses JSON-RPC and routes to the right tool handler.
   // The response is sent back over the SSE stream (not this POST response).
   // This POST response just acknowledges receipt.
-  await transport.handlePostMessage(req, res, body);
+  await session.transport.handlePostMessage(req, res, body);
 }
 
 // ── Body reader ────────────────────────────────────────────────────────────
@@ -221,6 +227,25 @@ function readBody(req: http.IncomingMessage): Promise<string> {
   });
 }
 
+function isMcpTransportPath(pathname: string): boolean {
+  return pathname === MCP_PATH || pathname === MESSAGES_PATH;
+}
+
+// All MCP transport requests pass through auth before method-specific routing.
+// This is important for Cursor: it may probe POST /mcp first, and it must see
+// the OAuth challenge instead of a plain 404/405 from transport negotiation.
+async function authenticateMcpTransport(
+  req: http.IncomingMessage,
+  res: http.ServerResponse
+): Promise<Extract<AuthResult, { ok: true }> | undefined> {
+  const auth = await handleAuth(req, baseConfig);
+  if (!auth.ok) {
+    sendAuthFailure(res, auth);
+    return undefined;
+  }
+  return auth;
+}
+
 // ── HTTP Server ────────────────────────────────────────────────────────────
 
 const httpServer = http.createServer(async (req, res) => {
@@ -235,15 +260,35 @@ const httpServer = http.createServer(async (req, res) => {
       return;
     }
 
-    // Route: GET /sse — open MCP session
-    if (req.method === "GET" && pathname === "/sse") {
-      await handleSse(req, res);
+    if (
+      req.method === "GET" &&
+      (pathname === METADATA_PATH || pathname === METADATA_MCP_PATH)
+    ) {
+      handleProtectedResourceMetadata(res);
       return;
     }
 
-    // Route: POST /messages — deliver JSON-RPC to existing session
-    if (req.method === "POST" && pathname === "/messages") {
-      await handleMessages(req, res, url);
+    if (isMcpTransportPath(pathname)) {
+      const auth = await authenticateMcpTransport(req, res);
+      if (!auth) return;
+
+      // Route: GET /mcp — open the SSE stream after OAuth has succeeded.
+      if (req.method === "GET" && pathname === MCP_PATH) {
+        await handleMcpSse(req, res, auth);
+        return;
+      }
+
+      // Route: POST /messages — deliver JSON-RPC to existing session
+      if (req.method === "POST" && pathname === MESSAGES_PATH) {
+        await handleMessages(req, res, url, auth);
+        return;
+      }
+
+      // We do not implement Streamable HTTP yet. After a valid bearer token,
+      // POST /mcp returns 405 so clients that support SSE fallback can continue.
+      sendError(res, 405, `Method not allowed: ${req.method} ${pathname}`, {
+        Allow: pathname === MESSAGES_PATH ? "POST" : "GET",
+      });
       return;
     }
 
@@ -264,11 +309,11 @@ const httpServer = http.createServer(async (req, res) => {
 httpServer.listen(baseConfig.port, () => {
   console.log(`\n[hotstuff-mcp]  Listening on http://localhost:${baseConfig.port}`);
   console.log(`[hotstuff-mcp]    GET  http://localhost:${baseConfig.port}/health`);
-  console.log(`[hotstuff-mcp]    GET  http://localhost:${baseConfig.port}/sse      ← MCP clients connect here`);
-  console.log(`[hotstuff-mcp]    POST http://localhost:${baseConfig.port}/messages  ← JSON-RPC tool calls`);
-  console.log(`[hotstuff-mcp]    Auth: ${baseConfig.authToken ? "ENABLED (Bearer token required)" : "DISABLED (dev mode — open to all)"}`);
+  console.log(`[hotstuff-mcp]    GET  http://localhost:${baseConfig.port}${MCP_PATH}      ← MCP clients connect here`);
+  console.log(`[hotstuff-mcp]    POST http://localhost:${baseConfig.port}${MESSAGES_PATH}  ← JSON-RPC tool calls`);
+  console.log(`[hotstuff-mcp]    Auth: ${baseConfig.authMode === "oauth" ? "OAUTH (Bearer JWT required)" : "DISABLED (dev mode — open to all)"}`);
   console.log(`\n[hotstuff-mcp] Add to .cursor/mcp.json:`);
-  console.log(`  { "mcpServers": { "hotstuff": { "url": "http://localhost:${baseConfig.port}/sse" } } }\n`);
+  console.log(`  { "mcpServers": { "hotstuff": { "url": "http://localhost:${baseConfig.port}${MCP_PATH}" } } }\n`);
 });
 
 // Graceful shutdown on Ctrl+C / SIGTERM (important for clean session cleanup)

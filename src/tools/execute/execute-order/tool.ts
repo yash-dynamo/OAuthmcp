@@ -33,7 +33,7 @@ export function registerExecuteOrder(server: McpServer, getCtx: () => HotstuffCo
         debugAccount = ctx.config.accountAddress;
         debugSigner = ctx.signerAddress;
 
-        if (!ctx.config.agentPrivateKey) {
+        if (ctx.config.authMode === "no-auth" && !ctx.config.agentPrivateKey) {
           return credentialRequest(["agentPrivateKey"]);
         }
         if (!ctx.config.accountAddress) {
@@ -49,7 +49,7 @@ export function registerExecuteOrder(server: McpServer, getCtx: () => HotstuffCo
           ` | signer: ${ctx.signerAddress ?? "none"}`
         );
 
-        const exchange = createTradingExchange(ctx.config);
+        const exchange = createTradingExchange(ctx.config, ctx.oauthSession);
         const result = await exchange.placeOrder({
           orders: sdkOrders,
           ...base,

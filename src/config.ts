@@ -10,6 +10,8 @@
 //            request headers → mergeCredentials(base, headers) → ServerConfig
 // ═══════════════════════════════════════════════════════════════════════════
 
+import type { AuthMode } from "./auth/types.ts";
+
 // ── Types ──────────────────────────────────────────────────────────────────
 
 /**
@@ -19,6 +21,10 @@
   export interface ServerConfig {
     port: number;                              // HTTP listen port (default 3100)
     authToken: undefined;             
+    authMode: AuthMode;                        // "oauth" by default; "no-auth" only when explicitly disabled
+    oauthIssuerUrl: string | undefined;        // OAuth authorization server base URL
+    mcpResourceUri: string | undefined;        // JWT audience/resource identifier
+    mcpBaseUrl: string | undefined;            // Public base URL for metadata links
     accountAddress: string | undefined;        // Default Hotstuff account (0x...)
     agentPrivateKey: `0x${string}` | undefined;    // Trading signer key (agent)
     httpTimeoutMs: number;                     // SDK HTTP timeout (default 3000ms)
@@ -67,6 +73,15 @@
     const n = parseInt(v, 10);
     return isNaN(n) ? fallback : n;     // If garbled, use fallback rather than crash
   }
+
+  function envAuthMode(): AuthMode {
+    const raw = envStr("OAUTH_MODE")?.toLowerCase();
+    if (raw === "off") return "no-auth";
+    if (!raw || raw === "on") return "oauth";
+
+    console.warn(`[config] Invalid OAUTH_MODE="${raw}". Expected "off" or "on"; defaulting to OAuth.`);
+    return "oauth";
+  }
   
   // ── Public helpers ─────────────────────────────────────────────────────────
   
@@ -112,6 +127,11 @@
       port: envNum("PORT", envNum("HOTSTUFF_MCP_PORT", 3100)),
 
       authToken: undefined,
+
+      authMode: envAuthMode(),
+      oauthIssuerUrl: envStr("OAUTH_ISSUER_URL"),
+      mcpResourceUri: envStr("MCP_RESOURCE_URI"),
+      mcpBaseUrl: envStr("MCP_BASE_URL"),
 
       // Account address: 0x-prefixed Ethereum address
       accountAddress: envStr("HOTSTUFF_ACCOUNT_ADDRESS"),
@@ -179,6 +199,10 @@
   export function redactConfig(cfg: ServerConfig): Record<string, unknown> {
     return {
       port:             cfg.port,
+      authMode:         cfg.authMode,
+      oauthIssuerUrl:   cfg.oauthIssuerUrl,
+      mcpResourceUri:   cfg.mcpResourceUri,
+      mcpBaseUrl:       cfg.mcpBaseUrl,
       accountAddress:   cfg.accountAddress,
       agentPrivateKey:  cfg.agentPrivateKey  ? "0x[REDACTED]" : "(not set)",
       httpTimeoutMs:    cfg.httpTimeoutMs,

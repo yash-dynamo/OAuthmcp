@@ -25,6 +25,11 @@ import {
   import type { LocalAccount } from "viem";
   import type { ServerConfig, CredentialOverrides } from "./config.ts";
   import { parsePrivateKey } from "./config.ts";
+  import { createCustodiedWallet, type CustodiedWallet } from "./auth/custody.ts";
+  import type { OAuthSession } from "./auth/types.ts";
+
+  type ExchangeWallet = LocalAccount | CustodiedWallet;
+  export type HotstuffExchange = ExchangeClient<HttpTransport, ExchangeWallet>;
   
   // ── Context type ───────────────────────────────────────────────────────────
   
@@ -35,9 +40,10 @@ import {
    */
   export interface HotstuffContext {
     config: ServerConfig;
+    oauthSession?: OAuthSession;
     transport: HttpTransport;
     info: InfoClient<HttpTransport>;
-    exchange: ExchangeClient<HttpTransport, LocalAccount> | undefined;
+    exchange: HotstuffExchange | undefined;
     signerAddress: string | undefined;
   }
   
@@ -77,20 +83,53 @@ import {
    * Fresh trading ExchangeClient — mirrors SDK setupTradingClient().
    * Uses its own HttpTransport so info reads cannot share fetch state with signing.
    */
-  export function createTradingExchange(config: ServerConfig): ExchangeClient<HttpTransport, LocalAccount> {
-    const signingKey = config.agentPrivateKey;
-    if (!signingKey) {
-      throw new Error("agentPrivateKey is required for trading");
-    }
+  export function createTradingExchange(
+    config: ServerConfig,
+    oauthSession?: OAuthSession
+  ): HotstuffExchange {
     const transport = new HttpTransport({
       isTestnet: false,
       timeout: config.httpTimeoutMs,
       server: buildEndpoints(config),
     });
+    const wallet = buildExchangeWallet(config, oauthSession);
     return new ExchangeClient({
       transport,
-      wallet: buildSignerAccount(signingKey),
+      wallet,
     });
+  }
+
+  function hasScope(session: OAuthSession | undefined, scope: string): boolean {
+    return Boolean(session?.claims.scope.includes(scope));
+  }
+
+  function buildExchangeWallet(
+    config: ServerConfig,
+    oauthSession?: OAuthSession
+  ): ExchangeWallet {
+    if (oauthSession) {
+      if (!hasScope(oauthSession, "trade")) {
+        throw new Error("OAuth trade scope is required for trading");
+      }
+      if (!config.oauthIssuerUrl) {
+        throw new Error("OAUTH_ISSUER_URL is required for OAuth trading");
+      }
+      if (!oauthSession.claims.agent || !oauthSession.claims.agent_id) {
+        throw new Error("OAuth token must include agent and agent_id claims for trading");
+      }
+      return createCustodiedWallet({
+        agentAddress: oauthSession.claims.agent,
+        agentId: oauthSession.claims.agent_id,
+        accessToken: oauthSession.rawToken,
+        issuerUrl: config.oauthIssuerUrl,
+      });
+    }
+
+    const signingKey = config.agentPrivateKey;
+    if (!signingKey) {
+      throw new Error("agentPrivateKey is required for trading");
+    }
+    return buildSignerAccount(signingKey);
   }
   
   // ── Main factory ───────────────────────────────────────────────────────────
@@ -107,15 +146,20 @@ import {
    *   3. Create InfoClient with the transport
    *   4. If signing key present → build LocalAccount → create ExchangeClient
    */
-  export function createContext(config: ServerConfig): HotstuffContext {
+  export function createContext(config: ServerConfig, oauthSession?: OAuthSession): HotstuffContext {
+    const effectiveConfig: ServerConfig = {
+      ...config,
+      accountAddress: oauthSession?.claims.agent ?? config.accountAddress,
+    };
+
     // Step 1: resolve final endpoint config (SDK defaults + any overrides)
-    const server = buildEndpoints(config);
+    const server = buildEndpoints(effectiveConfig);
   
     // Step 2: shared HTTP transport — both InfoClient and ExchangeClient use this
     // isTestnet: false → mainnet. timeoutMs: from config (default 3000ms).
     const transport = new HttpTransport({
       isTestnet: false,
-      timeout: config.httpTimeoutMs,
+      timeout: effectiveConfig.httpTimeoutMs,
       server,
     });
   
@@ -123,13 +167,27 @@ import {
     const info = new InfoClient({ transport });
   
     // Step 4: ExchangeClient — optional, built only if a signing key is available
-    let exchange: ExchangeClient<HttpTransport, LocalAccount> | undefined;
+    let exchange: HotstuffExchange | undefined;
     let signerAddress: string | undefined;
   
     // Prefer agentPrivateKey (trading key)
-    const signingKey = config.agentPrivateKey;
+    const signingKey = effectiveConfig.agentPrivateKey;
   
-    if (signingKey) {
+    if (oauthSession) {
+      signerAddress = oauthSession.claims.agent;
+      if (hasScope(oauthSession, "trade")) {
+        try {
+          const wallet = buildExchangeWallet(effectiveConfig, oauthSession);
+          signerAddress = wallet.address;
+          exchange = new ExchangeClient({
+            transport,
+            wallet,
+          });
+        } catch (err) {
+          console.warn("[context] OAuth ExchangeClient failed to initialise:", err);
+        }
+      }
+    } else if (signingKey) {
       try {
         // Build LocalAccount directly — this is what the official SDK examples use.
         // ExchangeClient accepts any wallet with signTypedData; LocalAccount is the
@@ -150,7 +208,7 @@ import {
       }
     }
   
-    return { config, transport, info, exchange, signerAddress };
+    return { config: effectiveConfig, oauthSession, transport, info, exchange, signerAddress };
   }
   
   // ── Per-call credential override ──────────────────────────────────────────
@@ -169,6 +227,10 @@ import {
     ctx: HotstuffContext,
     overrides: CredentialOverrides
   ): HotstuffContext {
+    if (ctx.oauthSession) {
+      return ctx;
+    }
+
     // Check whether any override is different from what's already in ctx
     const changed =
       (overrides.accountAddress    && overrides.accountAddress    !== ctx.config.accountAddress) ||
@@ -185,7 +247,7 @@ import {
     };
   
     // Full rebuild — new transport, new info client, new exchange client
-    return createContext(newConfig);
+    return createContext(newConfig, ctx.oauthSession);
   }
   
   // ── Guard helpers (used inside tool handlers) ─────────────────────────────
@@ -195,8 +257,20 @@ import {
    * Throws a clear, user-facing error if no signing key is configured.
    * Tools call this before any write operation.
    */
-  export function requireExchange(ctx: HotstuffContext): ExchangeClient<HttpTransport, LocalAccount> {
+  export function requireExchange(ctx: HotstuffContext): HotstuffExchange {
     if (!ctx.exchange) {
+      if (ctx.config.authMode === "oauth") {
+        const hasTradeScope = ctx.oauthSession?.claims.scope.includes("trade") ?? false;
+        if (!hasTradeScope) {
+          throw new Error(
+            "This tool requires OAuth trade scope. " +
+            "Re-authorize with scope including 'trade'."
+          );
+        }
+        throw new Error(
+          "This tool requires OAuth trading access with agent and agent_id claims."
+        );
+      }
       throw new Error(
         "This tool requires a trading signing key. " +
         "Set HOTSTUFF_AGENT_PRIVATE_KEY in .env, " +
@@ -214,6 +288,12 @@ import {
   export function requireAccount(ctx: HotstuffContext, fromArgs?: string): string {
     const addr = fromArgs ?? ctx.config.accountAddress;
     if (!addr) {
+      if (ctx.config.authMode === "oauth") {
+        throw new Error(
+          "Account address is required for this tool. " +
+          "In OAuth mode, authorize with a token containing an agent claim."
+        );
+      }
       throw new Error(
         "Account address is required for this tool. " +
         "Pass accountAddress as a tool argument, " +
