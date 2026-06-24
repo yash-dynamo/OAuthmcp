@@ -10,8 +10,10 @@
 //   Chart intervals    — maps user-facing interval strings to SDK params
 //   Overview symbols   — the 3 symbols shown by show_market_overview
 //   Exchange op codes  — mirrors SDK op codes for signing diagnostics
-//   Network label      — "mainnet" (always, no testnet in this server)
+//   Network label      — reflects HOTSTUFF_NETWORK ("mainnet" | "testnet")
 // ═══════════════════════════════════════════════════════════════════════════
+
+import { resolveNetwork, type Network } from "./config.ts";
 
 // ── MCP Tool Annotations ───────────────────────────────────────────────────
 // Annotations are hints to the MCP host about what a tool does.
@@ -89,7 +91,8 @@ export const READ_ANNOTATION = {
   } as const;
   
   // ── Network Label ─────────────────────────────────────────────────────────
-  // Always "mainnet" — this server does not support testnet.
-  // isTestnet: false is hardcoded in context.ts createContext().
+  // Display label shown in tool outputs. Reflects HOTSTUFF_NETWORK so testnet
+  // and mainnet responses are clearly distinguishable. Resolved once at module
+  // load from the same parser config.ts uses, keeping a single source of truth.
   
-  export const NETWORK = "mainnet" as const;
+  export const NETWORK: Network = resolveNetwork();

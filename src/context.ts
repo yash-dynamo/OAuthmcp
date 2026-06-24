@@ -55,14 +55,17 @@ import {
    * This prevents a single override from wiping all other endpoint fields.
    */
   function buildEndpoints(cfg: ServerConfig) {
-    // ENDPOINTS_URLS.mainnet is the complete mainnet endpoint config from the SDK
-    const base = ENDPOINTS_URLS.mainnet;
-    return {
-      mainnet: {
-        api: cfg.endpoints.apiUrl ?? base.api,
-        rpc: cfg.endpoints.rpcUrl ?? base.rpc,
-      },
+    // Start from the SDK's defaults for the selected network, then apply any
+    // env overrides on top. The key (mainnet/testnet) must match isTestnet so
+    // HttpTransport reads the block we populated.
+    const base = ENDPOINTS_URLS[cfg.network];
+    const block = {
+      api: cfg.endpoints.apiUrl ?? base.api,
+      // Hotstuff serves REST + RPC from the same host; when only the API URL is
+      // overridden, reuse it for RPC instead of falling back to the SDK default.
+      rpc: cfg.endpoints.rpcUrl ?? cfg.endpoints.apiUrl ?? base.rpc,
     };
+    return cfg.network === "testnet" ? { testnet: block } : { mainnet: block };
   }
   
   /**
@@ -88,7 +91,7 @@ import {
     oauthSession?: OAuthSession
   ): HotstuffExchange {
     const transport = new HttpTransport({
-      isTestnet: false,
+      isTestnet: config.network === "testnet",
       timeout: config.httpTimeoutMs,
       server: buildEndpoints(config),
     });
@@ -117,6 +120,10 @@ import {
       if (!oauthSession.claims.agent || !oauthSession.claims.agent_id) {
         throw new Error("OAuth token must include agent and agent_id claims for trading");
       }
+      console.log(
+        `[context] building OAuth custodied wallet | agent: ${oauthSession.claims.agent}` +
+        ` | agent_id: ${oauthSession.claims.agent_id} | sub: ${oauthSession.claims.sub}`
+      );
       return createCustodiedWallet({
         agentAddress: oauthSession.claims.agent,
         agentId: oauthSession.claims.agent_id,
@@ -149,16 +156,23 @@ import {
   export function createContext(config: ServerConfig, oauthSession?: OAuthSession): HotstuffContext {
     const effectiveConfig: ServerConfig = {
       ...config,
-      accountAddress: oauthSession?.claims.agent ?? config.accountAddress,
+      // Read account = the funded exchange account (main wallet / delegator),
+      // carried in the token's `owner` claim. The `agent` is only the signer,
+      // so reads against it return $0. Fall back to agent then env for older
+      // tokens that predate the owner claim.
+      accountAddress:
+        oauthSession?.claims.owner ??
+        oauthSession?.claims.agent ??
+        config.accountAddress,
     };
 
     // Step 1: resolve final endpoint config (SDK defaults + any overrides)
     const server = buildEndpoints(effectiveConfig);
   
     // Step 2: shared HTTP transport — both InfoClient and ExchangeClient use this
-    // isTestnet: false → mainnet. timeoutMs: from config (default 3000ms).
+    // isTestnet flows from HOTSTUFF_NETWORK. timeoutMs: from config (default 3000ms).
     const transport = new HttpTransport({
-      isTestnet: false,
+      isTestnet: effectiveConfig.network === "testnet",
       timeout: effectiveConfig.httpTimeoutMs,
       server,
     });

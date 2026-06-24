@@ -12,6 +12,9 @@
 
 import type { AuthMode } from "./auth/types.ts";
 
+// Which Hotstuff venue the server talks to. Selected via HOTSTUFF_NETWORK.
+export type Network = "mainnet" | "testnet";
+
 // ── Types ──────────────────────────────────────────────────────────────────
 
 /**
@@ -22,6 +25,7 @@ import type { AuthMode } from "./auth/types.ts";
     port: number;                              // HTTP listen port (default 3100)
     authToken: undefined;             
     authMode: AuthMode;                        // "oauth" by default; "no-auth" only when explicitly disabled
+    network: Network;                          // "mainnet" (default) or "testnet" — selects venue + signing source
     oauthIssuerUrl: string | undefined;        // OAuth authorization server base URL
     mcpResourceUri: string | undefined;        // JWT audience/resource identifier
     mcpBaseUrl: string | undefined;            // Public base URL for metadata links
@@ -29,16 +33,18 @@ import type { AuthMode } from "./auth/types.ts";
     agentPrivateKey: `0x${string}` | undefined;    // Trading signer key (agent)
     httpTimeoutMs: number;                     // SDK HTTP timeout (default 3000ms)
     cacheMaxMb: number;                        // Process cache memory budget
-    endpoints: EndpointOverrides;              // Optional mainnet URL overrides
+    endpoints: EndpointOverrides;              // Optional venue URL overrides (per active network)
   }
   
   /**
-   * Optional Hotstuff API endpoint overrides.
-   * Leave all undefined to use SDK's built-in mainnet defaults.
+   * Optional Hotstuff API endpoint overrides. Applied on top of the SDK's
+   * defaults for the active network (see HOTSTUFF_NETWORK). Set these to point
+   * at a specific venue — e.g. testnet REST is https://testnet-api.hotstuff.trade.
+   * Leave all undefined to use the SDK's built-in defaults.
    */
   export interface EndpointOverrides {
     apiUrl?: string;    // REST API base URL
-    rpcUrl?: string;    // JSON-RPC node URL
+    rpcUrl?: string;    // JSON-RPC node URL (defaults to apiUrl when unset)
     wsUrl?: string;     // WebSocket URL (future use)
   }
   
@@ -81,6 +87,20 @@ import type { AuthMode } from "./auth/types.ts";
 
     console.warn(`[config] Invalid OAUTH_MODE="${raw}". Expected "off" or "on"; defaulting to OAuth.`);
     return "oauth";
+  }
+
+  /**
+   * Resolve the target venue from HOTSTUFF_NETWORK.
+   * Accepts "mainnet" | "testnet" (case-insensitive). Defaults to mainnet.
+   * Exported so the display label in constants.ts stays in sync.
+   */
+  export function resolveNetwork(): Network {
+    const raw = envStr("HOTSTUFF_NETWORK")?.toLowerCase();
+    if (raw === "testnet") return "testnet";
+    if (!raw || raw === "mainnet") return "mainnet";
+
+    console.warn(`[config] Invalid HOTSTUFF_NETWORK="${raw}". Expected "mainnet" or "testnet"; defaulting to mainnet.`);
+    return "mainnet";
   }
   
   // ── Public helpers ─────────────────────────────────────────────────────────
@@ -129,6 +149,7 @@ import type { AuthMode } from "./auth/types.ts";
       authToken: undefined,
 
       authMode: envAuthMode(),
+      network: resolveNetwork(),
       oauthIssuerUrl: envStr("OAUTH_ISSUER_URL"),
       mcpResourceUri: envStr("MCP_RESOURCE_URI"),
       mcpBaseUrl: envStr("MCP_BASE_URL"),
@@ -146,11 +167,14 @@ import type { AuthMode } from "./auth/types.ts";
 
       cacheMaxMb: envNum("HOTSTUFF_CACHE_MAX_MB", 64),
   
-      // All endpoint overrides default to undefined → SDK uses its mainnet defaults
+      // Venue URL overrides for the active network. Network-neutral keys are
+      // preferred; the legacy HOTSTUFF_MAINNET_* keys are still read as a
+      // fallback. Undefined → SDK uses its built-in defaults for the network.
+      // Testnet REST API: https://testnet-api.hotstuff.trade
       endpoints: {
-        apiUrl: envStr("HOTSTUFF_MAINNET_API_URL"),
-        rpcUrl: envStr("HOTSTUFF_MAINNET_RPC_URL"),
-        wsUrl:  envStr("HOTSTUFF_MAINNET_WS_URL"),
+        apiUrl: envStr("HOTSTUFF_API_URL") ?? envStr("HOTSTUFF_MAINNET_API_URL"),
+        rpcUrl: envStr("HOTSTUFF_RPC_URL") ?? envStr("HOTSTUFF_MAINNET_RPC_URL"),
+        wsUrl:  envStr("HOTSTUFF_WS_URL")  ?? envStr("HOTSTUFF_MAINNET_WS_URL"),
       },
     };
   }
@@ -200,6 +224,7 @@ import type { AuthMode } from "./auth/types.ts";
     return {
       port:             cfg.port,
       authMode:         cfg.authMode,
+      network:          cfg.network,
       oauthIssuerUrl:   cfg.oauthIssuerUrl,
       mcpResourceUri:   cfg.mcpResourceUri,
       mcpBaseUrl:       cfg.mcpBaseUrl,

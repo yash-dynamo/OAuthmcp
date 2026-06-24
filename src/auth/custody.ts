@@ -34,6 +34,13 @@ export function createCustodiedWallet(args: {
   issuerUrl: string;
 }): CustodiedWallet {
   const issuerUrl = trimTrailingSlash(args.issuerUrl);
+  const signHost = (() => {
+    try {
+      return new URL(issuerUrl).host;
+    } catch {
+      return issuerUrl;
+    }
+  })();
 
   return {
     address: asHexAddress(args.agentAddress),
@@ -41,6 +48,14 @@ export function createCustodiedWallet(args: {
     async signTypedData(typedData: unknown): Promise<`0x${string}`> {
       // The OAuth server owns the signing key. The access token authorizes this
       // specific agentId to sign the exchange payload on the user's behalf.
+      const primaryType =
+        typeof typedData === "object" && typedData && "primaryType" in typedData
+          ? String((typedData as { primaryType: unknown }).primaryType)
+          : "unknown";
+      console.log(
+        `[custody] POST /sign → ${signHost} | agent: ${args.agentAddress} | primaryType: ${primaryType}`
+      );
+
       const res = await fetch(`${issuerUrl}/sign`, {
         method: "POST",
         headers: {
@@ -52,6 +67,8 @@ export function createCustodiedWallet(args: {
           typedData,
         }),
       });
+
+      console.log(`[custody] /sign response: ${res.status} ${res.statusText}`);
 
       const text = await res.text();
       let body: unknown;

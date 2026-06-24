@@ -59,6 +59,7 @@ function toClaims(payload: JWTPayload): OAuthTokenClaims {
 
   const agent = payload.agent;
   const agentId = payload.agent_id;
+  const owner = payload.owner;
 
   return {
     sub: payload.sub,
@@ -66,6 +67,7 @@ function toClaims(payload: JWTPayload): OAuthTokenClaims {
     scope: normalizeScope(payload.scope),
     agent: typeof agent === "string" ? agent : undefined,
     agent_id: typeof agentId === "string" ? agentId : undefined,
+    owner: typeof owner === "string" ? owner : undefined,
     iss: payload.iss,
     aud: payload.aud,
     iat: payload.iat,

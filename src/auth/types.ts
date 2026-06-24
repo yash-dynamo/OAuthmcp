@@ -10,6 +10,7 @@ export interface OAuthTokenClaims {
   scope: string[];
   agent?: string;
   agent_id?: string;
+  owner?: string;
   iss: string;
   aud: string | string[];
   iat: number;

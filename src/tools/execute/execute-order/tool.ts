@@ -33,11 +33,23 @@ export function registerExecuteOrder(server: McpServer, getCtx: () => HotstuffCo
         debugAccount = ctx.config.accountAddress;
         debugSigner = ctx.signerAddress;
 
-        if (ctx.config.authMode === "no-auth" && !ctx.config.agentPrivateKey) {
-          return credentialRequest(["agentPrivateKey"]);
-        }
-        if (!ctx.config.accountAddress) {
-          return credentialRequest(["accountAddress"]);
+        if (ctx.config.authMode === "oauth") {
+          // In OAuth mode, accountAddress is derived from the token's `agent`
+          // claim in createContext(). If it is missing, the token lacked that
+          // claim — surface the real cause instead of a no-auth credential form.
+          if (!ctx.config.accountAddress) {
+            return toolError(
+              "execute_order requires an OAuth token with an `agent` claim. " +
+              "Re-authorize so the issued token binds an agent address."
+            );
+          }
+        } else {
+          if (!ctx.config.agentPrivateKey) {
+            return credentialRequest(["agentPrivateKey"]);
+          }
+          if (!ctx.config.accountAddress) {
+            return credentialRequest(["accountAddress"]);
+          }
         }
 
         const sdkOrders = orders.map(toSdkOrder);
